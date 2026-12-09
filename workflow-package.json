@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "workflow",
-  "version": "6.8.1",
+  "version": "6.8.2",
   "entrypoint": "SKILL.md",
   "runtime": {
     "files": {
       "LICENSE": "sha256:6f56797263fb6d17252bfd325544640f0c173926558345975fed3973b1c7fc45",
       "NOTICE.md": "sha256:9154ec5f50fdb67d6bdcc1f220276db9420933515c1dc7bd0422ab99174da13d",
-      "SKILL.md": "sha256:cb924797fafca7c5b28127d9cd6a0836ad09781c56fd2c92be2f23a374006979",
+      "SKILL.md": "sha256:e8640b573b7d65cd48f47ce72b74119ba4100b7f8f476faeefed5714e0cfe64d",
       "references/deliver.md": "sha256:4c7ffc66700a9cd7d66ec064358fb32ed6af3a3b2f6a96a0b40ba726ed72901b",
       "references/diagnose.md": "sha256:f65db9aef3e3b00aa32825764ec2afa09ca3d0d0972f4c47f9cd08615eccabb4",
       "references/frame.md": "sha256:9e5e9a4f5981876393101920cd2aa92955e3332e85199454302f91e971c4996f",
