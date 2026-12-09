@@ -24,7 +24,6 @@ STREAK = 3
 LONG_TURN_CALLS = 15
 LONG_CLOSING_CHARS = 600
 ACCOUNTS_ENOUGH = 3
-CARD_TURN_CALLS = 25
 # 收尾消息里有没有带“现状”一列的对照表；只看有没有，不证明写得准。
 COMPARE_TABLE = re.compile(r"^\|[^\n]*现状[^\n]*\|[ \t]*\n\|[ \t:|-]+\|[ \t]*$", re.M)
 # 选择题里出现了哪几本账；只看有没有提到，不证明写得准。
@@ -117,7 +116,7 @@ def observe_session(path: Path, since: str = "", until: str = "") -> dict | None
             session["closings"].append({
                 "line": turn["line"], "chars": len(turn["text"]),
                 "visual": turn["visual"] or "\n|" in turn["text"]})
-        if turn["card"] and turn["calls"] >= CARD_TURN_CALLS:
+        if turn["card"]:
             session["cards"].append({"line": turn["card"], "compared": bool(COMPARE_TABLE.search(turn["text"]))})
         turn.update(calls=0, visual=False, text="", line=0, card=0)
     pending: dict[str, dict] = {}
@@ -313,7 +312,7 @@ def render(summary: dict) -> str:
         f"选择题 {summary['choices']} 道：提到至少 {ACCOUNTS_ENOUGH} 本账的 {summary['choices_with_accounts']}，"
         f"用户没点现成选项、自己打字的 {summary['choices_typed']}")
     lines.append(
-        f"长调研（≥{CARD_TURN_CALLS} 次工具调用）后的两按钮选项卡 {summary['cards']} 张："
+        f"收尾的两按钮选项卡 {summary['cards']} 张："
         f"收尾消息带现状对照表的 {summary['cards_compared']}")
     lines.append(
         f"长的一轮（≥{LONG_TURN_CALLS} 次工具调用）收尾 {summary['long_turn_closings']} 次："
