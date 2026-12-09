@@ -159,6 +159,33 @@ class ObserveTest(unittest.TestCase):
         self.assertEqual((summary["long_turn_closings"], summary["long_turn_closings_visual"],
                           summary["long_turn_closings_wordy"]), (2, 1, 1))
 
+    def test_option_cards_after_long_research_check_for_a_status_quo_table(self):
+        def text(body):
+            return {"type": "assistant", "timestamp": "2026-11-10T08:02:00Z",
+                    "message": {"content": [{"type": "text", "text": body}]}}
+        def card(tool_id, *labels):
+            return call(tool_id, "mcp__ccd_turn__wrap_up", recap="查完了。", ask="先做哪个方案？",
+                        actions=[{"label": label} for label in labels])
+        work = [event for number in range(observe.CARD_TURN_CALLS)
+                for event in (call(f"w{number}", "Bash", command="ls"), result(f"w{number}"))]
+        table = "要你定：先做哪个方案。\n\n| | 现状 | A 减页面 | B 清代码 |\n|---|---|---|---|\n| 做什么 | 不动 | 减 3 处 | 清 4 块 |\n"
+        path = self.session([
+            user("帮我诊断"),
+            user(BASE + "workflow\n\n# 工作流"),
+            *work, card("a", "先清 AI 的", "先做同事的"), result("a"), text("修复已上线，哪本账还等你定。"),
+            user("无从下手"),
+            *work, card("b", "A+B", "只做 A"), result("b"), text(table),
+            user("A+B"),
+            *work, card("c", "发布"), result("c"), text("要发布吗？"),
+            user("好"),
+            card("d", "甲", "乙"), result("d"), text("小事，两个都行。"),
+        ])
+        session = observe.observe_session(path)
+        self.assertEqual([item["compared"] for item in session["cards"]], [False, True])
+        summary = observe.summarize([session], [])
+        self.assertEqual((summary["cards"], summary["cards_compared"]), (2, 1))
+        self.assertIn("两按钮选项卡 2 张：收尾消息带现状对照表的 1", observe.render(summary))
+
 
 if __name__ == "__main__":
     unittest.main()

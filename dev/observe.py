@@ -24,6 +24,9 @@ STREAK = 3
 LONG_TURN_CALLS = 15
 LONG_CLOSING_CHARS = 600
 ACCOUNTS_ENOUGH = 3
+CARD_TURN_CALLS = 25
+# 收尾消息里有没有带“现状”一列的对照表；只看有没有，不证明写得准。
+COMPARE_TABLE = re.compile(r"^\|[^\n]*现状[^\n]*\|[ \t]*\n\|[ \t:|-]+\|[ \t]*$", re.M)
 # 选择题里出现了哪几本账；只看有没有提到，不证明写得准。
 ACCOUNTS = {
     "用户体验": re.compile(r"体验"),
@@ -105,16 +108,18 @@ def observe_session(path: Path, since: str = "", until: str = "") -> dict | None
         "session": path.stem, "path": str(path), "user_messages": 0, "tool_calls": 0,
         "skills": [], "reference_reads": [], "friction": [], "error_streaks": [],
         "external_writes": [], "compactions": 0, "skill_reattached_after_compaction": False,
-        "choices": [], "closings": [],
+        "choices": [], "closings": [], "cards": [],
     }
-    turn = {"calls": 0, "visual": False, "text": "", "line": 0}
+    turn = {"calls": 0, "visual": False, "text": "", "line": 0, "card": 0}
 
     def close_turn() -> None:
         if turn["calls"] >= LONG_TURN_CALLS and turn["text"]:
             session["closings"].append({
                 "line": turn["line"], "chars": len(turn["text"]),
                 "visual": turn["visual"] or "\n|" in turn["text"]})
-        turn.update(calls=0, visual=False, text="", line=0)
+        if turn["card"] and turn["calls"] >= CARD_TURN_CALLS:
+            session["cards"].append({"line": turn["card"], "compared": bool(COMPARE_TABLE.search(turn["text"]))})
+        turn.update(calls=0, visual=False, text="", line=0, card=0)
     pending: dict[str, dict] = {}
     streak: list[dict] = []
     calls_since_load: int | None = None
@@ -151,6 +156,15 @@ def observe_session(path: Path, since: str = "", until: str = "") -> dict | None
                     "references": sorted(set(REFERENCE.findall(payload))), "calls_since_load": calls_since_load,
                     "external_write": bool(isinstance(command, str) and EXTERNAL_WRITE.search(command)),
                 }
+                if call.get("name", "").endswith("wrap_up") and call.get("input", {}).get("ask"):
+                    actions = call["input"].get("actions") or []
+                    if isinstance(actions, str):
+                        try:
+                            actions = json.loads(actions)
+                        except ValueError:
+                            actions = []
+                    if sum(isinstance(action, dict) and bool(action.get("label")) for action in actions) >= 2:
+                        turn["card"] = line
                 if call.get("name") == "AskUserQuestion":
                     pending[call.get("id", "")]["labels"] = sorted(
                         (option.get("label", "") for question in call.get("input", {}).get("questions", [])
@@ -242,6 +256,8 @@ def summarize(sessions: list[dict], references: list[str]) -> dict:
         "choices_with_accounts": sum(len(choice["accounts"]) >= ACCOUNTS_ENOUGH
                                      for item in loaded for choice in item["choices"]),
         "choices_typed": sum(choice["typed"] for item in loaded for choice in item["choices"]),
+        "cards": sum(len(item["cards"]) for item in loaded),
+        "cards_compared": sum(card["compared"] for item in loaded for card in item["cards"]),
         "long_turn_closings": sum(len(item["closings"]) for item in loaded),
         "long_turn_closings_visual": sum(closing["visual"] for item in loaded for closing in item["closings"]),
         "long_turn_closings_wordy": sum(closing["chars"] > LONG_CLOSING_CHARS
@@ -296,6 +312,9 @@ def render(summary: dict) -> str:
     lines.append(
         f"选择题 {summary['choices']} 道：提到至少 {ACCOUNTS_ENOUGH} 本账的 {summary['choices_with_accounts']}，"
         f"用户没点现成选项、自己打字的 {summary['choices_typed']}")
+    lines.append(
+        f"长调研（≥{CARD_TURN_CALLS} 次工具调用）后的两按钮选项卡 {summary['cards']} 张："
+        f"收尾消息带现状对照表的 {summary['cards_compared']}")
     lines.append(
         f"长的一轮（≥{LONG_TURN_CALLS} 次工具调用）收尾 {summary['long_turn_closings']} 次："
         f"带图或表的 {summary['long_turn_closings_visual']}，超过 {LONG_CLOSING_CHARS} 字的 {summary['long_turn_closings_wordy']}")
