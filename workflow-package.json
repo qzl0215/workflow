@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "workflow",
-  "version": "6.8.1",
+  "version": "6.8.2",
   "entrypoint": "SKILL.md",
   "runtime": {
     "files": {
       "LICENSE": "sha256:6f56797263fb6d17252bfd325544640f0c173926558345975fed3973b1c7fc45",
       "NOTICE.md": "sha256:9154ec5f50fdb67d6bdcc1f220276db9420933515c1dc7bd0422ab99174da13d",
-      "SKILL.md": "sha256:cb924797fafca7c5b28127d9cd6a0836ad09781c56fd2c92be2f23a374006979",
+      "SKILL.md": "sha256:e8640b573b7d65cd48f47ce72b74119ba4100b7f8f476faeefed5714e0cfe64d",
       "references/deliver.md": "sha256:4c7ffc66700a9cd7d66ec064358fb32ed6af3a3b2f6a96a0b40ba726ed72901b",
       "references/diagnose.md": "sha256:f65db9aef3e3b00aa32825764ec2afa09ca3d0d0972f4c47f9cd08615eccabb4",
       "references/frame.md": "sha256:9e5e9a4f5981876393101920cd2aa92955e3332e85199454302f91e971c4996f",
@@ -16,7 +16,7 @@
       "references/prove.md": "sha256:d3a6d08c8c169644f46cd4f7016d90ff6661cd30fa32992c06ae78b45e5f1664",
       "references/report.md": "sha256:f065ca8cc7d6625a207f8ac474f2e06eeb03c9f5c9ef5c563ae2bc3054da3781",
       "references/strategy.md": "sha256:46ac186ca92c42d3000358a701646e7619e180582253b0157d1d58a1b4161c97",
-      "references/visual-demo.md": "sha256:332ae70dcfb3b19a6d3eab18feaf68dbc438b7027a8c709dde598c6eb14f7522",
+      "references/visual-demo.md": "sha256:8cc762f627e00f3b6c62f0efefc3576a7e24832d65d0f7e6a51f184c62cf9b7d",
       "scripts/install.py": "sha256:7b1077ef2b97da5fbfcc6b3dcdc09e4ddeb5a20741f9254495e95fef7bfbd083",
       "scripts/page_check.py": "sha256:c0bd336907b15e7a81ada67db115d9e3c4662222505e2b933ace8461e78c606c",
       "scripts/render_chart.mjs": "sha256:5b23375424521ee61b120bed30bcc27e3125339e6158bfc0af7a402d2dfb95b9",
