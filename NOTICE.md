@@ -19,6 +19,8 @@ The four method packs added in `2.8.0` were conceptually informed by the project
 
 The `5.1.0` reporting reference was conceptually informed by Anthropic's public `internal-comms`, `doc-coauthoring` and `stakeholder-update` skills, the `verification-before-completion` skill in `obra/superpowers`, `blader/humanizer` and `op7418/Humanizer-zh`, `alchaincyf/huashu-design`, `op7418/guizang-ppt-skill`, Nielsen Norman Group articles on the inverted pyramid, progressive disclosure and mobile tables, and WCAG 2.1 guidance on line length. The three-layer structure, phone and desktop rules, Chinese wording and pre-send checks were independently written from the user's requirements; their text, templates and fixed procedures were not copied.
 
+The bundled `skills/web-mandarin` sub-skill (added in `6.9.0`) was written by the project owner's own research agent from public, first-party sources that it cites inline, including Nielsen Norman Group usability research, the Ant Design, Semi, Arco, TDesign, HarmonyOS, WeUI, Shopify Polaris, Material 3 and Apple HIG writing guidelines, Mailchimp's content style guide, `sparanoid/chinese-copywriting-guidelines`, `ruanyf/document-style-guide` and W3C `clreq`. Their text was summarized and rewritten, not copied.
+
 ## Clean-room
 
 The source-only documentation viewer includes diff2html 3.4.56 (MIT), from the published npm package. Its license is preserved at `docs/assets/diff2html/LICENSE.md`; package integrity and per-file SHA-256 are recorded in `provenance.json` alongside the assets. These assets are excluded from the installed skill runtime. Standalone release review pages embed the license with the library.
@@ -29,6 +31,6 @@ All other workflow, readiness, solution/design, execution, debugging, delivery, 
 
 ## Excluded
 
-This distribution excludes organization-specific release systems, credentials, server paths, private reports, mutable brand catalogs, personal environment configuration, historical test pressure logs, nested skills, and platform-specific default write operations.
+This distribution excludes organization-specific release systems, credentials, server paths, private reports, mutable brand catalogs, personal environment configuration, historical test pressure logs, undeclared nested skills, and platform-specific default write operations.
 
 The first public beta was released under the repository's MIT License after explicit authorization.

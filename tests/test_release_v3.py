@@ -39,6 +39,19 @@ RUNTIME_FILES = {
     "scripts/safe_merge.py",
     "scripts/workflow_doctor.py",
     "scripts/render_chart.mjs",
+    "skills/web-mandarin/web-mandarin.md",
+    *(
+        f"skills/web-mandarin/references/{name}"
+        for name in (
+            "01-scanning-architecture.md",
+            "02-microcopy-components.md",
+            "03-tone-and-voice.md",
+            "04-typography-and-spacing.md",
+            "05-testing-and-iteration.md",
+            "06-prelaunch-checklist.md",
+            "playbook.html",
+        )
+    ),
 }
 SOURCE_ONLY_FILES = {
     ".gitignore",

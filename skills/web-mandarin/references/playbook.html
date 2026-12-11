@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语文课代表（web-mandarin）中文网页文案技能包与速查手册</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .wm-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .wm-panel {
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #171717);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 10px);
+    padding: 16px 18px;
+  }
+  .wm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .wm-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .wm-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .wm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--secondary, #f3f4f6);
+    color: var(--secondary-foreground, #374151);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+
+  /* 5-step pipeline */
+  .wm-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wm-step {
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .wm-step:hover {
+    background: var(--accent, #f3f4f6);
+    color: var(--accent-foreground, #111827);
+    border-color: var(--primary, #2563eb);
+  }
+  .wm-step-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary, #2563eb);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .wm-step-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .wm-step-desc {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+    line-height: 1.45;
+  }
+  .wm-step-ref {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 10.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    color: var(--muted-foreground, #6b7280);
+  }
+
+  /* Metrics + NN/g chart */
+  .wm-metrics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+  .wm-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 6px;
+  }
+  .wm-bar-row {
+    display: grid;
+    grid-template-columns: 118px 1fr 56px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .wm-bar-track {
+    height: 11px;
+    background: var(--muted, #f1f5f9);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .wm-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .wm-bar-val {
+    text-align: right;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .wm-kpi-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .wm-kpi {
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .wm-kpi-num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .wm-kpi-label {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 4px;
+  }
+
+  /* Tabs & sub-pills */
+  .wm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .wm-tab {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    padding: 6px 11px;
+    border-radius: calc(var(--radius, 10px) - 2px);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .wm-tab:hover {
+    background: var(--accent, #f3f4f6);
+    color: var(--accent-foreground, #111827);
+  }
+  .wm-tab.active {
+    background: var(--primary, #171717);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #171717);
+  }
+  .wm-pane { display: none; }
+  .wm-pane.active { display: block; }
+
+  .wm-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .wm-subtab {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--muted, #f8fafc);
+    color: var(--foreground, #171717);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .wm-subtab:hover {
+    background: var(--accent, #f3f4f6);
+    color: var(--accent-foreground, #111827);
+  }
+  .wm-subtab.active {
+    background: var(--foreground, #171717);
+    color: var(--background, #ffffff);
+    border-color: var(--foreground, #171717);
+  }
+
+  .wm-sec-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wm-sec-label:first-child { margin-top: 0; }
+  .wm-formula {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--secondary, #f3f4f6);
+    color: var(--secondary-foreground, #374151);
+  }
+
+  /* Tables & comparison cards */
+  .wm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+  .wm-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted-foreground, #6b7280);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    background: var(--muted, #f8fafc);
+  }
+  .wm-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    vertical-align: top;
+  }
+  .wm-table tr:last-child td { border-bottom: none; }
+  .wm-bad {
+    background: rgba(239, 68, 68, 0.10);
+    border-left: 3px solid var(--destructive, #dc2626);
+    padding: 6px 8px;
+    border-radius: 5px;
+    display: block;
+  }
+  .wm-good {
+    background: rgba(16, 185, 129, 0.12);
+    border-left: 3px solid #10b981;
+    padding: 6px 8px;
+    border-radius: 5px;
+    display: block;
+  }
+  .wm-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .wm-mini-card {
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 12px 14px;
+  }
+  .wm-mini-card h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+  }
+  .wm-mini-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12.5px;
+  }
+  .wm-mini-card li { margin-bottom: 5px; }
+  .wm-code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    background: var(--background, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .wm-pre {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--background, #ffffff);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Interactive checklist */
+  .wm-check-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 10px) - 2px);
+  }
+  .wm-prog-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wm-reset-btn {
+    border: 1px solid var(--border, #e5e7eb);
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .wm-reset-btn:hover {
+    background: var(--accent, #f3f4f6);
+    color: var(--accent-foreground, #111827);
+  }
+  .wm-check-group {
+    background: var(--muted, #f8fafc);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 12px 14px;
+  }
+  .wm-check-group h4 {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .wm-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .wm-check-item input {
+    margin-top: 3px;
+    accent-color: var(--primary, #2563eb);
+    cursor: pointer;
+  }
+  .wm-check-item.done span {
+    text-decoration: line-through;
+    color: var(--muted-foreground, #6b7280);
+  }
+
+  .wm-foot {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 0;
+  }
+
+  @media (max-width: 780px) {
+    .wm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wm-metrics-grid, .wm-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wm-wrap">
+
+  <!-- 1. Skill Architecture & 5-Step Pipeline -->
+  <section class="wm-panel">
+    <div class="wm-head">
+      <div>
+        <h2 class="wm-title">语文课代表（web-mandarin）· 五步渐进展开技能全景</h2>
+        <p class="wm-sub">主流程精炼常驻，6 份中文专题按需展开；点击下方任意步骤可直接跳至对应专题速查</p>
+      </div>
+      <span class="wm-pill">skills/web-mandarin</span>
+    </div>
+    <div class="wm-steps">
+      <button class="wm-step" data-jump="tone">
+        <span class="wm-step-num">第一步</span>
+        <span class="wm-step-name">定调与口径</span>
+        <span class="wm-step-desc">锁定页面类型、用户情绪、全站「你/您」统一口径与术语表。</span>
+        <span class="wm-step-ref">SKILL.md · 03-语感</span>
+      </button>
+      <button class="wm-step" data-jump="arch">
+        <span class="wm-step-num">第二步</span>
+        <span class="wm-step-name">扫读信息架构</span>
+        <span class="wm-step-desc">倒金字塔结论前置、关键词前置、首屏 5 秒三要素、渐进披露。</span>
+        <span class="wm-step-ref">→ 01-信息架构与扫读</span>
+      </button>
+      <button class="wm-step" data-jump="micro">
+        <span class="wm-step-num">第三步</span>
+        <span class="wm-step-name">组件微文案库</span>
+        <span class="wm-step-desc">按钮动宾、表单规则常驻、空状态三段、报错三要素、克制弹窗。</span>
+        <span class="wm-step-ref">→ 02-界面微文案组件库</span>
+      </button>
+      <button class="wm-step" data-jump="typo">
+        <span class="wm-step-num">第四步</span>
+        <span class="wm-step-name">语感与排版</span>
+        <span class="wm-step-desc">去翻译腔/AI 腔、量化结果、场景语气、盘古之白与全角标点。</span>
+        <span class="wm-step-ref">→ 03-语感 · 04-排版</span>
+      </button>
+      <button class="wm-step" data-jump="check">
+        <span class="wm-step-num">第五步</span>
+        <span class="wm-step-name">自检与闭环</span>
+        <span class="wm-step-desc">26 项终审、改前改后对照、4 种快检、autocorrect 与线上指标。</span>
+        <span class="wm-step-ref">→ 05-验证 · 06-清单</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. NN/g Empirical Impact Chart -->
+  <section class="wm-panel">
+    <div class="wm-head" style="margin-bottom:8px;">
+      <div>
+        <h3 class="wm-title" style="font-size:14.5px;">一手实证：为什么网页文案必须精简、可扫读、去营销腔？（NN/g）</h3>
+        <p class="wm-sub">来源：Nielsen Norman Group 对照实验与眼动追踪研究</p>
+      </div>
+    </div>
+    <div class="wm-metrics-grid">
+      <div class="wm-chart">
+        <div class="wm-bar-row">
+          <span>客观去营销腔</span>
+          <div class="wm-bar-track"><div class="wm-bar-fill" style="width:21.8%;background:var(--chart-3,#f59e0b);"></div></div>
+          <span class="wm-bar-val">+27%</span>
+        </div>
+        <div class="wm-bar-row">
+          <span>可扫读视觉分层</span>
+          <div class="wm-bar-track"><div class="wm-bar-fill" style="width:37.9%;background:var(--chart-2,#0ea5e9);"></div></div>
+          <span class="wm-bar-val">+47%</span>
+        </div>
+        <div class="wm-bar-row">
+          <span>精简字数减半</span>
+          <div class="wm-bar-track"><div class="wm-bar-fill" style="width:46.8%;background:var(--chart-1,#2563eb);"></div></div>
+          <span class="wm-bar-val">+58%</span>
+        </div>
+        <div class="wm-bar-row">
+          <strong>三者叠加效应</strong>
+          <div class="wm-bar-track"><div class="wm-bar-fill" style="width:100%;background:var(--chart-4,#10b981);"></div></div>
+          <span class="wm-bar-val" style="color:#10b981;">+124%</span>
+        </div>
+      </div>
+      <div class="wm-kpi-col">
+        <div class="wm-kpi">
+          <span class="wm-kpi-num">79%</span>
+          <span class="wm-kpi-label">网页用户只扫读不精读（F 型视线），平均仅读 20%–28% 文本</span>
+        </div>
+        <div class="wm-kpi">
+          <span class="wm-kpi-num">5 秒</span>
+          <span class="wm-kpi-label">首屏黄金决策窗：必须讲清「是什么 + 具体结果 + 下一步」</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 6-Tab Full Chinese Reference Playbook -->
+  <section class="wm-panel" id="playbookTabs">
+    <div class="wm-tabs" role="tablist">
+      <button class="wm-tab active" data-tab="arch">01 信息架构与首屏</button>
+      <button class="wm-tab" data-tab="micro">02 微文案组件库</button>
+      <button class="wm-tab" data-tab="tone">03 语感与场景语气</button>
+      <button class="wm-tab" data-tab="typo">04 排版与工程门禁</button>
+      <button class="wm-tab" data-tab="verify">05 验证与指标闭环</button>
+      <button class="wm-tab" data-tab="check">06 26 项自检清单</button>
+    </div>
+
+    <!-- Tab 1: 01 信息架构与首屏 -->
+    <div class="wm-pane active" id="pane-arch">
+      <div class="wm-sec-label">倒金字塔与关键词前置 <span class="wm-formula">结论置顶 → 支撑细节居中 → 背景沉底</span></div>
+      <table class="wm-table">
+        <thead>
+          <tr><th style="width:18%;">场景</th><th style="width:41%;">反例（关键词埋在句尾）</th><th style="width:41%;">正例（结论与关键词前置）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>功能更新公告</strong></td>
+            <td><span class="wm-bad">为了进一步提升广大企业团队在跨部门协作中的文档管理体验，我们经过数月研发，现已正式推出支持多维筛选的权限分组功能。</span></td>
+            <td><span class="wm-good"><strong>支持按部门批量配置文档权限</strong>。现在你可以用权限组一键同步成员读写范围，无需逐人授权。</span></td>
+          </tr>
+          <tr>
+            <td><strong>计费降级说明</strong></td>
+            <td><span class="wm-bad">在您选择升级到专业版之后，如果后续因业务调整需要降级，系统会在当前计费周期结束前为您保留全部高级功能且不扣额外费用。</span></td>
+            <td><span class="wm-good"><strong>降级后高级功能保留至本周期结束</strong>，期间不产生额外费用。下个周期起自动按新方案计费。</span></td>
+          </tr>
+          <tr>
+            <td><strong>特性列表项</strong></td>
+            <td><span class="wm-bad">你可以在这里享受到非常便捷的自动备份机制，每小时都会保存历史版本。</span></td>
+            <td><span class="wm-good"><strong>每小时自动备份</strong>：保留 30 天历史版本，随时一键回滚。</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="wm-sec-label">首屏（Hero）5 秒法则四类范例 <span class="wm-formula">是什么 + 可感知具体结果 + 下一步动作</span></div>
+      <table class="wm-table">
+        <thead>
+          <tr><th style="width:16%;">网页类型</th><th style="width:40%;">反例（空洞标签 / 看不懂做什么）</th><th style="width:44%;">正例（5 秒看懂价值与入口）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>效率 SaaS</strong></td>
+            <td><span class="wm-bad">主标：AI 驱动的新一代企业协同平台<br>副标：全方位赋能团队实现数智化高效跃升<br>按钮：立即体验</span></td>
+            <td><span class="wm-good">主标：<strong>自动把多表数据汇总成周报</strong><br>副标：接入飞书与数据库，将每周 2 小时的手工整理缩短到 5 分钟。<br>按钮：<strong>免费生成首份周报</strong>（无需绑卡）</span></td>
+          </tr>
+          <tr>
+            <td><strong>开发者工具</strong></td>
+            <td><span class="wm-bad">主标：极致流畅的云端研发底座<br>副标：重新定义现代工程团队的构建与部署体验<br>按钮：了解更多</span></td>
+            <td><span class="wm-good">主标：<strong>提交代码 30 秒后自动完成预览部署</strong><br>副标：为每个 Pull Request 生成独立预览链接，零配置支持 Next.js 与 Vite。<br>按钮：<strong>关联 GitHub 仓库</strong></span></td>
+          </tr>
+          <tr>
+            <td><strong>在线设计协作</strong></td>
+            <td><span class="wm-bad">主标：激发无限灵感的创意空间<br>副标：让每一个好想法都能轻松落地<br>按钮：开始探索</span></td>
+            <td><span class="wm-good">主标：<strong>和团队在同一块白板上画流程、评设计</strong><br>副标：浏览器打开即用，实时同步批注并一键导出 PNG / SVG。<br>按钮：<strong>新建空白画板</strong></span></td>
+          </tr>
+          <tr>
+            <td><strong>数据分析工具</strong></td>
+            <td><span class="wm-bad">主标：洞见商业未来的智能决策引擎<br>副标：用数据驱动企业可持续增长<br>按钮：预约演示</span></td>
+            <td><span class="wm-good">主标：<strong>一屏看清每日营收、留存与渠道转化</strong><br>副标：直接连接 Stripe 与业务库，无需写 SQL 即可搭建团队看板。<br>按钮：<strong>接入测试数据体验</strong></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="wm-sec-label">渐进披露四层分层策略</div>
+      <table class="wm-table">
+        <thead>
+          <tr><th style="width:18%;">层级</th><th style="width:22%;">载体</th><th style="width:30%;">放什么</th><th style="width:30%;">示例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>第 1 层 · 主视线</strong></td><td>标题、正文、主按钮</td><td>当前决策必须知道的核心信息与动作</td><td>邀请团队成员 / 导出 CSV 报表</td></tr>
+          <tr><td><strong>第 2 层 · 常驻辅助</strong></td><td>输入框下方辅助说明</td><td>防止填错或误解的硬约束规则</td><td>密码需 8–20 位，包含字母和数字</td></tr>
+          <tr><td><strong>第 3 层 · 轻提示</strong></td><td>悬浮提示（Tooltip）</td><td>名词与指标口径的 1–2 句简短解释</td><td>? 活跃用户：近 7 天内至少登录一次的去重账号数</td></tr>
+          <tr><td><strong>第 4 层 · 深阅读</strong></td><td>折叠区、抽屉、说明链接</td><td>例外条款、完整计费细则、技术错误堆栈</td><td>[查看计费与开票细则] / ▸ 查看技术详情（Error 502）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 2: 02 微文案组件库 -->
+    <div class="wm-pane" id="pane-micro">
+      <div class="wm-subtabs" id="microSubtabs">
+        <button class="wm-subtab active" data-micro="all">全部 7 类组件</button>
+        <button class="wm-subtab" data-micro="btn">按钮 / CTA</button>
+        <button class="wm-subtab" data-micro="form">表单与校验</button>
+        <button class="wm-subtab" data-micro="empty">空状态（5 类）</button>
+        <button class="wm-subtab" data-micro="err">报错指引（7 类）</button>
+        <button class="wm-subtab" data-micro="modal">二次确认弹窗（5 类）</button>
+        <button class="wm-subtab" data-micro="toast">轻提示与超链接</button>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="btn">
+        <div class="wm-sec-label">一、按钮与行动召唤 <span class="wm-formula">强动词 + 具体宾语 · 与目标页标题一致 · 单区 ≤ 3 个</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:22%;">场景</th><th style="width:34%;">反例</th><th style="width:44%;">正例</th></tr></thead>
+          <tbody>
+            <tr><td>落地页主按钮</td><td><span class="wm-bad">立即体验 / 了解更多 / 开启旅程</span></td><td><span class="wm-good">免费创建项目 / 生成首份报表 / 关联 GitHub 仓库</span></td></tr>
+            <tr><td>表单保存</td><td><span class="wm-bad">提交 / 确定 / OK</span></td><td><span class="wm-good">保存配置 / 发布文章 / 更新成员角色</span></td></tr>
+            <tr><td>离开未保存页</td><td><span class="wm-bad">确定 / 取消（极易点反）</span></td><td><span class="wm-good">放弃修改 / 继续编辑</span></td></tr>
+            <tr><td>高危删除 vs 回收站</td><td><span class="wm-bad">确认 / 彻底移除</span></td><td><span class="wm-good">永久删除项目（不可逆） vs 移入回收站（可恢复）</span></td></tr>
+            <tr><td>导出与订阅</td><td><span class="wm-bad">确定导出 / 是 / 否</span></td><td><span class="wm-good">导出 Excel 报表 / 仍要取消订阅 vs 保留当前方案</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="form">
+        <div class="wm-sec-label">二、表单标签、占位符与校验提示 <span class="wm-formula">规则常驻不藏占位符 · 就近内联 · 保留输入</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:22%;">场景</th><th style="width:34%;">反例</th><th style="width:44%;">正例</th></tr></thead>
+          <tbody>
+            <tr><td>密码规则</td><td><span class="wm-bad">占位符写「请输入 8-20 位含字母数字密码」</span></td><td><span class="wm-good">下方常驻说明：需 8–20 位字符，同时包含字母和数字</span></td></tr>
+            <tr><td>邮箱校验</td><td><span class="wm-bad">您的输入不合法！ / 格式错误</span></td><td><span class="wm-good">请输入正确的邮箱地址（例如 name@company.com）</span></td></tr>
+            <tr><td>用户名冲突</td><td><span class="wm-bad">校验失败</span></td><td><span class="wm-good">该用户名已被占用，请更换或尝试 zhangsan_01</span></td></tr>
+            <tr><td>文件超限</td><td><span class="wm-bad">上传失败</span></td><td><span class="wm-good">文件超过 10 MB 上限，请压缩或更换后重新上传</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="empty">
+        <div class="wm-sec-label">三、空状态五类完整范例 <span class="wm-formula">当前状态 + 原因或价值 + 明确下一步 CTA</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:20%;">成因</th><th style="width:20%;">反例</th><th style="width:60%;">正例（标题 + 说明 + 行动按钮）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>首次无数据</strong></td><td><span class="wm-bad">暂无数据</span></td><td><span class="wm-good"><strong>还没有项目</strong>：创建第一个项目，集中管理团队需求与文档。 → <strong>[新建项目]</strong></span></td></tr>
+            <tr><td><strong>筛选无结果</strong></td><td><span class="wm-bad">未找到内容</span></td><td><span class="wm-good"><strong>未找到匹配「结算」的记录</strong>：尝试更换关键词，或清除当前的日期与状态筛选。 → <strong>[重置筛选]</strong></span></td></tr>
+            <tr><td><strong>无访问权限</strong></td><td><span class="wm-bad">403 无权限</span></td><td><span class="wm-good"><strong>你当前没有此空间的查看权限</strong>：向空间管理员申请「可查看」权限后即可访问。 → <strong>[申请查看权限]</strong></span></td></tr>
+            <tr><td><strong>加载失败</strong></td><td><span class="wm-bad">加载出错</span></td><td><span class="wm-good"><strong>暂时无法加载列表</strong>：网络连接似乎不稳定，数据未能同步。 → <strong>[重新加载]</strong></span></td></tr>
+            <tr><td><strong>待办已清空</strong></td><td><span class="wm-bad">空空如也</span></td><td><span class="wm-good"><strong>所有待办都已处理完</strong>：新的审批或提醒会第一时间出现在这里。 → [查看已完成记录]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="err">
+        <div class="wm-sec-label">四、报错文案七类完整范例 <span class="wm-formula">发生了什么 + 原因/影响 + 怎么解决 · 零甩锅 · 折叠错误码</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:18%;">场景</th><th style="width:30%;">反例</th><th style="width:52%;">正例</th></tr></thead>
+          <tbody>
+            <tr><td>文件格式/大小</td><td><span class="wm-bad">提交失败（Error 422）</span></td><td><span class="wm-good">无法上传文件：仅支持 PNG、JPG 格式且大小不超过 10 MB。请更换文件后重试。</span></td></tr>
+            <tr><td>密码不匹配</td><td><span class="wm-bad">你输入了错误的密码！</span></td><td><span class="wm-good">账号或密码不匹配，请核对大小写后重试，或点击「找回密码」。</span></td></tr>
+            <tr><td>登录态过期</td><td><span class="wm-bad">Token expired (401)</span></td><td><span class="wm-good">登录状态已过期，请重新登录以继续操作（当前页面草稿已暂存）。</span></td></tr>
+            <tr><td>网络超时</td><td><span class="wm-bad">系统繁忙，请稍后再试</span></td><td><span class="wm-good">暂时无法同步数据，网络可能已断开。请检查网络连接后点击「重试」。</span></td></tr>
+            <tr><td>权限不足</td><td><span class="wm-bad">无权执行此操作（403）</span></td><td><span class="wm-good">无法修改项目设置：仅项目管理员可调整权限。请联系管理员协助处理。</span></td></tr>
+            <tr><td>套餐额度满</td><td><span class="wm-bad">超出限制，创建失败</span></td><td><span class="wm-good">当前免费版最多支持 5 个项目，已达上限。可归档旧项目，或升级至专业版解除限制。</span></td></tr>
+            <tr><td>第三方超时</td><td><span class="wm-bad">Webhook failed: 502</span></td><td><span class="wm-good">暂时无法同步至飞书，对方服务响应超时。系统将在 5 分钟后自动重试，也可手动「立即重试」。</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="modal">
+        <div class="wm-sec-label">五、二次确认弹窗五类范例 <span class="wm-formula">仅不可逆高危 · 标题去「确定」 · 正文 ≤ 3 行 · 动词按钮区分</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:16%;">场景</th><th style="width:32%;">反例</th><th style="width:52%;">正例（标题 + 后果 + 具象按钮）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>永久删除项目</strong></td><td><span class="wm-bad">提示：确定要删除吗？<br>[确定] [取消]</span></td><td><span class="wm-good"><strong>是否永久删除「官网改版」项目？</strong><br>删除后，项目内 12 篇文档与历史记录将彻底移除且无法恢复。<br><strong>[永久删除]</strong>（警示红） [保留项目]</span></td></tr>
+            <tr><td><strong>移出工作区</strong></td><td><span class="wm-bad">确认操作：是否确定移除该用户？<br>[是] [否]</span></td><td><span class="wm-good"><strong>是否将林明移出工作区？</strong><br>移除后对方将立即失去所有项目访问权限，但已创建的文档会保留。<br><strong>[移出工作区]</strong> [取消]</span></td></tr>
+            <tr><td><strong>覆盖配置</strong></td><td><span class="wm-bad">注意！导入会覆盖现有数据！<br>[继续] [返回]</span></td><td><span class="wm-good"><strong>是否用新文件覆盖当前路由配置？</strong><br>现有 8 条规则将被替换且无法自动回退，建议先导出备份。<br><strong>[覆盖配置]</strong> [先去备份]</span></td></tr>
+            <tr><td><strong>离开未保存</strong></td><td><span class="wm-bad">提示：有未保存更改，确定离开？<br>[确定] [取消]</span></td><td><span class="wm-good"><strong>有未保存的修改，是否放弃并离开？</strong><br>离开后，你刚才编辑的内容将不会被保存。<br><strong>[放弃修改]</strong> [继续编辑]</span></td></tr>
+            <tr><td><strong>取消订阅</strong></td><td><span class="wm-bad">确定取消吗？将失去会员权益<br>[确认] [取消]</span></td><td><span class="wm-good"><strong>是否取消专业版自动续费？</strong><br>当前权益仍可使用至 2026-12-31，到期后将自动转为免费版且不再扣费。<br><strong>[确认取消续费]</strong> [保留专业版]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wm-micro-block" data-mgroup="toast">
+        <div class="wm-sec-label">六、轻提示（≤ 14 字）与超链接文本 <span class="wm-formula">结果导向 · 拒绝「点击这里」 · 标注文件格式</span></div>
+        <table class="wm-table">
+          <thead><tr><th style="width:18%;">组件</th><th style="width:38%;">反例</th><th style="width:44%;">正例</th></tr></thead>
+          <tbody>
+            <tr><td>轻提示（成功）</td><td><span class="wm-bad">您已成功将分享链接复制到剪贴板！</span></td><td><span class="wm-good">已复制分享链接</span></td></tr>
+            <tr><td>轻提示（可撤销）</td><td><span class="wm-bad">文件已成功移入回收站，如需恢复请前往回收站查看</span></td><td><span class="wm-good">已移入回收站（附行内操作：撤销）</span></td></tr>
+            <tr><td>超链接（文档）</td><td><span class="wm-bad">如需了解 API 鉴权方式，请[点击这里]。</span></td><td><span class="wm-good">请参阅 [API 鉴权指南] 了解令牌生成步骤。</span></td></tr>
+            <tr><td>超链接（下载）</td><td><span class="wm-bad">[点击下载]我们的年度白皮书</span></td><td><span class="wm-good">下载 [2026 产品白皮书（PDF，3.2 MB）]</span></td></tr>
+            <tr><td>超链接（对比）</td><td><span class="wm-bad">了解更多价格信息请看[更多]。</span></td><td><span class="wm-good">查看 [团队版与企业版计费对比]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: 03 语感与场景语气 -->
+    <div class="wm-pane" id="pane-tone">
+      <div class="wm-sec-label">去「翻译腔 / AI 腔」八大病症全对照</div>
+      <table class="wm-table">
+        <thead><tr><th style="width:20%;">病症</th><th style="width:40%;">反例（翻译腔 / AI 腔）</th><th style="width:40%;">正例（地道中文）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. 冗余代词主语</strong></td><td><span class="wm-bad">你的文件已经被成功上传到你的云端空间</span></td><td><span class="wm-good">文件已上传至云端</span></td></tr>
+          <tr><td><strong>2. 生硬「被」字句</strong></td><td><span class="wm-bad">该操作无法被撤销，数据将被永久删除</span></td><td><span class="wm-good">此操作无法撤销，数据将永久删除</span></td></tr>
+          <tr><td><strong>3. 倒挂长定语</strong></td><td><span class="wm-bad">这是一个由管理员配置的用于团队成员登录的凭证</span></td><td><span class="wm-good">管理员配置的团队登录凭证</span></td></tr>
+          <tr><td><strong>4. 虚化动词病</strong></td><td><span class="wm-bad">请对您的账户安全设置进行进一步的完善</span></td><td><span class="wm-good">完善账号安全设置</span></td></tr>
+          <tr><td><strong>5. 机械客套请您</strong></td><td><span class="wm-bad">请您点击下方按钮以立即开始您的探索之旅</span></td><td><span class="wm-good">点击下方开始使用 / 立即开始</span></td></tr>
+          <tr><td><strong>6. 居高临下措辞</strong></td><td><span class="wm-bad">只需简单三步，轻松搞定复杂配置！</span></td><td><span class="wm-good">完成以下 3 步配置：</span></td></tr>
+          <tr><td><strong>7. 空洞 AI 营销</strong></td><td><span class="wm-bad">依托前沿智能引擎，全方位赋能企业实现数智化跃升</span></td><td><span class="wm-good">自动汇总多表数据，将周报整理从 2 小时缩短到 5 分钟</span></td></tr>
+          <tr><td><strong>8. 平台本位视角</strong></td><td><span class="wm-bad">我们为你提供了随时导出历史报表的功能</span></td><td><span class="wm-good">你可以随时导出历史报表</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="wm-sec-label">具体量化替代抽象形容词（6 组）</div>
+      <div class="wm-grid-2" style="margin-bottom:14px;">
+        <div class="wm-mini-card">
+          <h4>弱说服力抽象词 → 可验证量化表达</h4>
+          <ul>
+            <li>支持大文件上传 → <strong>单文件最高支持 2 GB</strong></li>
+            <li>快速生成分析报告 → <strong>30 秒内生成可编辑 PDF 报告</strong></li>
+            <li>海量精美模板 → <strong>内置 120+ 行业模板，一键套用</strong></li>
+          </ul>
+        </div>
+        <div class="wm-mini-card">
+          <h4>技术与效率结果量化</h4>
+          <ul>
+            <li>军工级安全保障 → <strong>全程 TLS 1.3 加密，支持 SOC 2 审计日志</strong></li>
+            <li>极低延迟丝滑流畅 → <strong>全球 18 个边缘节点，平均响应 &lt; 80 ms</strong></li>
+            <li>高效解决协作痛点 → <strong>10 人研发团队每周少开 2 小时同步会</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wm-sec-label">品牌声音（Voice）稳定 × 六大场景语气（Tone）矩阵</div>
+      <table class="wm-table">
+        <thead><tr><th style="width:15%;">场景</th><th style="width:14%;">用户情绪</th><th style="width:18%;">目标语气</th><th style="width:31%;">推荐示例</th><th style="width:22%;">绝对禁区</th></tr></thead>
+        <tbody>
+          <tr><td><strong>首屏 / 引导</strong></td><td>好奇、试探</td><td>清晰、克制、有引导</td><td>接入仓库后 30 秒生成预览链接</td><td>空喊口号、先填 10 项表单</td></tr>
+          <tr><td><strong>常规表单</strong></td><td>专注求效率</td><td>简洁、中性、直白</td><td>项目名称（最多 30 字）</td><td>寒暄废话、抖机灵段子</td></tr>
+          <tr><td><strong>等待加载</strong></td><td>略焦虑</td><td>透明、给进度预期</td><td>正在导出 1,240 条记录，预计还需 15 秒</td><td>干转圈不报进度、「努力中哦~」</td></tr>
+          <tr><td><strong>成功反馈</strong></td><td>轻松有成就</td><td>轻快、肯定</td><td>已发布至生产环境 [查看线上页面]</td><td>刷屏夸耀、连用感叹号！！！</td></tr>
+          <tr><td><strong>报错异常</strong></td><td>焦虑、受挫</td><td>冷静、客观、建设性</td><td>网络可能已断开，请检查后点击「重试」</td><td>开玩笑「走丢啦」、甩锅、裸错误码</td></tr>
+          <tr><td><strong>高危不可逆</strong></td><td>谨慎防误触</td><td>严肃、明确、无歧义</td><td>删除后 12 个文件将永久移除且无法恢复</td><td>模糊标题「提示」、感叹号恐吓</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 4: 04 排版与工程门禁 -->
+    <div class="wm-pane" id="pane-typo">
+      <div class="wm-sec-label">盘古之白（中英文与数字混排 8 条细则）</div>
+      <table class="wm-table">
+        <thead><tr><th style="width:28%;">规则</th><th style="width:36%;">正例</th><th style="width:36%;">反例</th></tr></thead>
+        <tbody>
+          <tr><td>中英文之间加半角空格</td><td><span class="wm-good">使用 GitHub 管理项目代码</span></td><td><span class="wm-bad">使用GitHub管理项目代码</span></td></tr>
+          <tr><td>中文与阿拉伯数字加半角空格</td><td><span class="wm-good">今天发布了 3 个新功能</span></td><td><span class="wm-bad">今天发布了3个新功能</span></td></tr>
+          <tr><td>数字与英文单位加半角空格</td><td><span class="wm-good">附件上限 500 MB，带宽 10 Gbps</span></td><td><span class="wm-bad">附件上限 500MB，带宽 10Gbps</span></td></tr>
+          <tr><td>百分号、度数紧贴数字不加空格</td><td><span class="wm-good">可用率 99.9%，角度 45°</span></td><td><span class="wm-bad">可用率 99.9 %，角度 45 °</span></td></tr>
+          <tr><td>专有名词遵循官方大小写与间距</td><td><span class="wm-good">GitHub、macOS、TypeScript、QQ音乐</span></td><td><span class="wm-bad">Github、MacOS、Typescript、QQ 音乐</span></td></tr>
+          <tr><td>全角标点旁不加多余空格</td><td><span class="wm-good">已导出 3 份报表，可在「下载中心」查看。</span></td><td><span class="wm-bad">已导出 3 份报表 ， 可在 「下载中心」 查看。</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="wm-grid-2">
+        <div class="wm-mini-card">
+          <h4>标点、大小写、数字与行宽</h4>
+          <ul>
+            <li>中文句子统一全角标点；引号全站统一 <span class="wm-code">「」</span> 或 <span class="wm-code">“”</span>。</li>
+            <li>禁用重复标点（<span class="wm-code">！！</span>），省略号用 <span class="wm-code">……</span>；常规界面高度克制感叹号。</li>
+            <li>标题、按钮、标签、≤ 14 字轻提示末尾省句号；多句段落保留句号。</li>
+            <li>英文标签优先句首大写（Sentence case）；统计用阿拉伯数字；时间用 24 小时制（<span class="wm-code">2026-12-09 14:30</span>）。</li>
+            <li>桌面正文行宽约 <strong>30–45 汉字/行</strong>，行高 <strong>1.6–1.8</strong>，遵循 W3C <span class="wm-code">clreq</span> 标点禁则。</li>
+          </ul>
+        </div>
+        <div class="wm-mini-card">
+          <h4>CI/CD 自动化门禁（huacnlee/autocorrect）</h4>
+          <ul>
+            <li>代码与文档提交前自动扫描空格、全角标点与专有名词拼写。</li>
+            <li>CI 检查：<span class="wm-code">autocorrect --lint src/ docs/</span>；自动修复：<span class="wm-code">autocorrect --fix docs/</span></li>
+            <li>展示层历史 UGC 兜底可用 <span class="wm-code">vinta/pangu.js</span>（自有产品优先保持源文案干净）。</li>
+          </ul>
+          <pre class="wm-pre"># .autocorrectrc 示例
+spellcheck:
+  mode: 1
+  words: [GitHub, macOS, TypeScript, QQ音乐]</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: 05 验证与指标闭环 -->
+    <div class="wm-pane" id="pane-verify">
+      <div class="wm-sec-label">上线前 4 种低成本快检法（NN/g）</div>
+      <div class="wm-grid-2" style="margin-bottom:14px;">
+        <div class="wm-mini-card">
+          <h4>1. 朗读测试 &amp; 2. 5 秒首屏测试</h4>
+          <ul>
+            <li><strong>朗读测试</strong>：出声通读，凡是拗口、长定语喘不过气或像机器人的句子立刻重写。</li>
+            <li><strong>5 秒首屏测试</strong>：展示首屏 5 秒后收起，追问「做什么的？下一步点哪？」检验价值主张清晰度。</li>
+          </ul>
+        </div>
+        <div class="wm-mini-card">
+          <h4>3. 荧光笔测试 &amp; 4. 完形填空 / 任务测试</h4>
+          <ul>
+            <li><strong>荧光笔测试</strong>：绿标「清晰增强信任」、红标「困惑或多余」，定向删改红区。</li>
+            <li><strong>完形填空与真实任务测试</strong>：测术语还原率，并记录核心路径完成率、停顿耗时与报错一次修复率。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wm-sec-label">上线后数据异常 → 文案诊断对照</div>
+      <table class="wm-table">
+        <thead><tr><th style="width:20%;">文案类型</th><th style="width:32%;">核心观测指标</th><th style="width:48%;">异常信号与排查方向</th></tr></thead>
+        <tbody>
+          <tr><td><strong>落地页 / 首屏</strong></td><td>首屏滚动深度、主 CTA 点击率、注册转化率</td><td>停留极短即跳出 → 首屏 5 秒看不懂做什么；滚得深不点按钮 → 按钮预期不明或缺少具体量化证据</td></tr>
+          <tr><td><strong>表单与注册</strong></td><td>单字段放弃率、校验报错率、提交成功率</td><td>某字段反复报错 → 规则藏进占位符或无格式示范；集中流失 → 未交代收集该字段的用途</td></tr>
+          <tr><td><strong>报错与空状态</strong></td><td>报错一次修复率、空状态 CTA 点击率、工单量</td><td>报错后直接退出 → 太技术化或没给退路；空状态无转化 → 只写「暂无数据」缺价值引导</td></tr>
+          <tr><td><strong>二次确认弹窗</strong></td><td>弹窗取消率、误删/误操作申诉工单量</td><td>误删工单高 → 弹窗泛滥引发疲劳，或按钮仍用「确定 / 取消」导致闭眼点错</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 6: 06 26 项自检清单 -->
+    <div class="wm-pane" id="pane-check">
+      <div class="wm-check-bar">
+        <div class="wm-prog-wrap">
+          <strong style="font-size:12.5px;white-space:nowrap;">终审自检进度：<span id="ckCount">0 / 26</span></strong>
+          <div class="wm-bar-track" style="flex:1;"><div class="wm-bar-fill" id="ckBar" style="width:0%;background:var(--chart-4,#10b981);transition:width .2s ease;"></div></div>
+        </div>
+        <button class="wm-reset-btn" id="ckReset">重置勾选</button>
+      </div>
+      <div class="wm-grid-2" id="ckGrid"></div>
+    </div>
+  </section>
+
+  <div class="wm-foot">
+    <span>一手源头：sparanoid/chinese-copywriting-guidelines · ruanyf/document-style-guide · w3c/clreq · Ant Design · Semi/Arco/TDesign · HarmonyOS · WeUI · NN/g · Shopify Polaris · Material 3 · Apple HIG · Mailchimp</span>
+    <span>离线复用：skills/web-mandarin/references/playbook.html</span>
+  </div>
+</div>
+
+<script>
+  function activateTab(tabId) {
+    document.querySelectorAll('.wm-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.wm-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tabId));
+  }
+  document.querySelectorAll('.wm-tab').forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('.wm-step').forEach(step => {
+    step.addEventListener('click', () => {
+      activateTab(step.dataset.jump);
+      document.getElementById('playbookTabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Microcopy sub-filter
+  document.querySelectorAll('.wm-subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.wm-subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.micro;
+      document.querySelectorAll('.wm-micro-block').forEach(blk => {
+        blk.style.display = (target === 'all' || blk.dataset.mgroup === target) ? '' : 'none';
+      });
+    });
+  });
+
+  // 26-item interactive checklist
+  const groups = [
+    {
+      title: '一、信息架构与扫读体验（5 项）',
+      items: [
+        '结论前置：标题与首句直接给出核心结论（倒金字塔）',
+        '首屏 5 秒清晰：答清「是什么 + 具体结果 + 下一步点哪里」',
+        '视觉可扫读：小标题、列表、加粗与短段落（单段一意）打破文字墙',
+        '客观去营销腔：清除「行业领先 / 极致体验 / AI 驱动」等空洞自夸',
+        '渐进披露：次要规则与计费细则下沉到悬浮提示、折叠区或详情链接'
+      ]
+    },
+    {
+      title: '二、微文案与交互预期（7 项）',
+      items: [
+        '按钮具象：CTA 与弹窗按钮使用「强动词 + 具体宾语」，避开「确定/提交/是/否」',
+        '路径一致：按钮文字与目标页标题一致；单区平级按钮不超过 3 个',
+        '表单规则常驻：格式要求写在常驻辅助说明中，不藏进占位符',
+        '表单校验友好：报错紧贴字段说明改法，且提交失败不清空已填内容',
+        '空状态有出路：首次为空/无结果/无权限均按三段式给出明确 CTA',
+        '报错三要素：说清「发生了什么 + 原因/影响 + 怎么解决」，零甩锅与裸错误码',
+        '弹窗克制安全：仅高危不可逆；标题去「确定」，正文 ≤ 3 行，高危按钮具象区分'
+      ]
+    },
+    {
+      title: '三、中文表达与场景语气（7 项）',
+      items: [
+        '去翻译腔/AI 腔：清冗余「你的」、生硬「被」字句、倒挂长定语与虚化动词',
+        '用户主体：以「你可以做什么」替代「我们为你提供了什么」',
+        '称呼统一：全站「你」或「您」严格一致无混用，清晰处省略人称',
+        '具体量化：模糊形容词已替换为可感知的数字、时长、范围或结果',
+        '语气贴合情绪：报错与高危保持冷静零玩笑，无「很简单 / 轻松搞定」',
+        '术语与语法平行：同一概念全站只用一个词；同组列表项词性平行',
+        '本地化友好：无谐音梗、网络黑话或代码硬拼接语序'
+      ]
+    },
+    {
+      title: '四、排版链接与工程闭环（7 项）',
+      items: [
+        '盘古之白：中英文/数字/英文单位加半角空格（%、° 紧贴数字），专有名词从官方写法',
+        '标点规范：中文全角标点、引号统一、克制感叹号、短标题/按钮/轻提示省句号',
+        '数字与时间：统计指标用阿拉伯数字，时间优先 24 小时制',
+        '链接语义化：清除「点击这里 / 更多」，自包含且标注非网页文件格式与大小',
+        '朗读走查：出声通读一遍，确认顺口自然、无歧义、无错别字',
+        '自动校验：通过 autocorrect 或同等规则检查空格、标点与专有名词',
+        '指标与词库闭环：核心页面明确上线观测指标，新定术语同步进产品词库'
+      ]
+    }
+  ];
+
+  const ckGrid = document.getElementById('ckGrid');
+  const ckCount = document.getElementById('ckCount');
+  const ckBar = document.getElementById('ckBar');
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+
+  function updateProgress() {
+    const checked = ckGrid.querySelectorAll('input:checked').length;
+    ckCount.textContent = checked + ' / ' + total;
+    ckBar.style.width = ((checked / total) * 100).toFixed(1) + '%';
+  }
+
+  groups.forEach(g => {
+    const box = document.createElement('div');
+    box.className = 'wm-check-group';
+    const h = document.createElement('h4');
+    h.textContent = g.title;
+    box.appendChild(h);
+    g.items.forEach(text => {
+      const label = document.createElement('label');
+      label.className = 'wm-check-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.addEventListener('change', () => {
+        label.classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+      const sp = document.createElement('span');
+      sp.textContent = text;
+      label.appendChild(cb);
+      label.appendChild(sp);
+      box.appendChild(label);
+    });
+    ckGrid.appendChild(box);
+  });
+
+  document.getElementById('ckReset').addEventListener('click', () => {
+    ckGrid.querySelectorAll('input').forEach(cb => {
+      cb.checked = false;
+      cb.closest('.wm-check-item').classList.remove('done');
+    });
+    updateProgress();
+  });
+</script>
+</body>
+</html>
