@@ -18,6 +18,10 @@ OUTPUT = PACKAGE / "docs/workflow-visual-map.html"
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
 
+CODE_SPAN = re.compile(r"`([^`]+)`")
+BOLD = re.compile(r"\*\*([^*\n]+)\*\*")
+
+
 def inline(text: str) -> str:
     def link(match: re.Match) -> str:
         label, raw = match.groups()
@@ -26,21 +30,38 @@ def inline(text: str) -> str:
         else:
             target = "../" + raw
         return f'<a href="{html.escape(target, quote=True)}">{html.escape(label)}</a>'
-    # Escape before interpreting markdown so document text cannot inject HTML.
-    escaped = html.escape(text)
-    escaped = LINK.sub(lambda m: link(m), escaped)
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
+
+    def format_plain(chunk: str) -> str:
+        escaped = html.escape(chunk)
+        escaped = LINK.sub(link, escaped)
+        return BOLD.sub(r"<strong>\1</strong>", escaped)
+
+    parts, pos = [], 0
+    for match in CODE_SPAN.finditer(text):
+        if match.start() > pos:
+            parts.append(format_plain(text[pos:match.start()]))
+        parts.append(f"<code>{html.escape(match.group(1))}</code>")
+        pos = match.end()
+    if pos < len(text):
+        parts.append(format_plain(text[pos:]))
+    return "".join(parts)
 
 
 def render(text: str) -> str:
     text = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
-    output, paragraph, table, code = [], [], [], []
+    output, paragraph, table, code, quote, ordered = [], [], [], [], [], []
     in_code = False
 
     def flush() -> None:
         if paragraph:
             output.append("<p>" + inline(" ".join(paragraph)) + "</p>")
             paragraph.clear()
+        if quote:
+            output.append("<blockquote><p>" + inline(" ".join(quote)) + "</p></blockquote>")
+            quote.clear()
+        if ordered:
+            output.append("<ol>" + "".join(f"<li>{inline(item)}</li>" for item in ordered) + "</ol>")
+            ordered.clear()
         if table:
             rows = []
             for index, line in enumerate(table):
@@ -64,7 +85,7 @@ def render(text: str) -> str:
         elif not line.strip():
             flush()
         elif line.startswith("|"):
-            if paragraph:
+            if paragraph or quote or ordered:
                 flush()
             table.append(line)
         elif re.match(r"^#{1,6} ", line):
@@ -72,10 +93,20 @@ def render(text: str) -> str:
             marks, title = line.split(" ", 1)
             level = min(len(marks) + 1, 6)
             output.append(f"<h{level}>{inline(title)}</h{level}>")
+        elif line.startswith("> "):
+            if paragraph or table or ordered:
+                flush()
+            quote.append(line[2:].strip())
+        elif re.match(r"^\d+\. ", line):
+            if paragraph or table or quote:
+                flush()
+            ordered.append(re.sub(r"^\d+\. ", "", line, count=1))
         elif line.startswith("- "):
             flush()
             output.append('<p class="rule">' + inline(line[2:]) + "</p>")
         else:
+            if table or quote or ordered:
+                flush()
             paragraph.append(line)
     flush()
     if in_code:
@@ -115,6 +146,11 @@ def section(text: str, title: str) -> str:
     return match[1].strip() if match else ''
 
 
+def h2_section(text: str, title: str) -> str:
+    match = re.search(r'^## ' + re.escape(title) + r'\n(.*?)(?=^## |\Z)', text, re.M | re.S)
+    return match[1].strip() if match else ''
+
+
 def table_rows(text: str, columns: int) -> list[list[str]]:
     rows, first = [], True
     for line in text.splitlines():
@@ -132,8 +168,10 @@ def table_rows(text: str, columns: int) -> list[list[str]]:
 
 def route_groups(sources: dict[str, str]) -> dict[str, list[list[str]]]:
     groups, group = {}, '按需参考'
-    for block in re.split(r'(^### .+$)', sources['SKILL.md'], flags=re.M):
-        if block.startswith('### '):
+    for block in re.split(r'(^#{2,3} .+$)', sources['SKILL.md'], flags=re.M):
+        if block.startswith('## '):
+            group = '按需参考'
+        elif block.startswith('### '):
             group = block[4:].strip()
         else:
             for condition, target in table_rows(block, 2):
@@ -174,6 +212,21 @@ def outcomes(text: str) -> str:
                    for state, action in table_rows(section(text, '推进与停止'), 2)) + '</div>'
 
 
+def section_block(text: str, title: str, sources: dict[str, str], fallback: str) -> str:
+    body = h2_section(text, title)
+    if not body:
+        return f'<p>{html.escape(fallback)}</p>'
+    return '<div class="panel-body">' + document(body, 'SKILL.md', sources) + '</div>'
+
+
+def execution_guardrails(text: str, sources: dict[str, str]) -> str:
+    body = section(text, '推进与停止')
+    tail = [line for line in body.splitlines() if line.strip() and not line.startswith('|')]
+    if not tail:
+        return ''
+    return '<div class="panel-body guardrails">' + document('\n'.join(tail), 'SKILL.md', sources) + '</div>'
+
+
 def page_from_sources(sources: dict[str, str], changelog: str = '') -> tuple[str, str]:
     text = sources['SKILL.md']
     match = re.search(r"^version:\s*(\S+)$", text, re.M)
@@ -206,6 +259,9 @@ def page_from_sources(sources: dict[str, str], changelog: str = '') -> tuple[str
     page = TEMPLATE.replace("__VERSION__", html.escape(version)).replace("__DIGEST__", identity)
     page = fill(page, {'__CHANGES__': render(changes), '__REFERENCES__': '\n'.join(cards),
                        '__INTRO__': document(opening(text), 'SKILL.md', sources),
+                       '__COMMUNICATE__': section_block(text, '沟通', sources, '该版本未单列“沟通”章节，请从完整入口查看原有规则。'),
+                       '__RETRO__': section_block(text, '复盘', sources, '该版本未单列“复盘”章节，请从完整入口查看原有规则。'),
+                       '__GUARDRAILS__': execution_guardrails(text, sources),
                        '__ROUTING__': routing(sources), '__DECISIONS__': decisions(text), '__OUTCOMES__': outcomes(text),
                        '__ROOT_LINK__': '#' + anchor('SKILL.md')})
     return page, identity
@@ -421,7 +477,7 @@ def file_map(read, manifest_text: str) -> str:
     for j, leaf in enumerate(leaves):
         sources = ([r for r in refs if leaf in outs[r]] if not leaf.startswith('@')
                    else [r for r in refs if f'`{leaf[1:]}`' in texts[r]])
-        dashed = ' d' if leaf.startswith('@') or leaf.endswith('.py') else ''
+        dashed = ' d' if leaf.startswith('@') or leaf.startswith('scripts/') or leaf.endswith(('.py', '.mjs')) else ''
         for r in sources:
             i = refs.index(r)
             svg += f'<path class="e{dashed}" d="M690 {row_y(i)+28} C 725 {row_y(i)+28}, 725 {row_y(j)+28}, 758 {row_y(j)+28}"/>'
@@ -452,13 +508,13 @@ __CSS__
 <style>
 :root{color-scheme:light;--ink:#182c30;--muted:#56666a;--accent:#086a70;--line:#d4dcd9;--paper:#f7f8f5;--soft:#eaf2ef}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,a,summary,input,select{touch-action:manipulation}button,summary{cursor:pointer}:focus-visible{outline:3px solid #d0872d;outline-offset:4px}button{background:transparent}p{margin:12px 0}h1,h2,h3{line-height:1.35}h1{font-size:46px;letter-spacing:-.035em;margin:18px 0}h2{font-size:27px;margin:0 0 14px}h3{font-size:19px}code{font:.9em/1.6 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--soft);padding:2px 5px;border-radius:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:16px;border:1px solid var(--line);font:13px/1.7 ui-monospace,monospace;overflow:auto}.table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}td{vertical-align:top}th{color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,a,summary,input,select{touch-action:manipulation}button,summary{cursor:pointer}:focus-visible{outline:3px solid #d0872d;outline-offset:4px}button{background:transparent}p{margin:12px 0}h1,h2,h3{line-height:1.35}h1{font-size:46px;letter-spacing:-.035em;margin:18px 0}h2{font-size:27px;margin:0 0 14px}h3{font-size:19px}code{font:.9em/1.6 ui-monospace,monospace;overflow-wrap:anywhere;background:var(--soft);padding:2px 5px;border-radius:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:16px;border:1px solid var(--line);font:13px/1.7 ui-monospace,monospace;overflow:auto}blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--soft)}blockquote p{margin:0}ol{margin:12px 0;padding-left:22px}ol li{margin:6px 0}strong{color:var(--ink)}.table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}td{vertical-align:top}th{color:var(--accent)}
 .topbar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:22px 32px;border-bottom:1px solid var(--line);font-size:13px}.brand{font-weight:800;letter-spacing:.13em}.topbar nav{display:flex;gap:22px}.topbar nav a{text-decoration:none;color:var(--muted)}main{max-width:1200px;margin:auto;padding:40px 32px 70px}.hero{margin-bottom:32px}.label{font:700 11px/1.6 ui-monospace,-apple-system,sans-serif;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.hero p{max-width:40em;color:var(--muted)}.hero p a{margin-left:8px}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}.flow-node{border:1px solid var(--line);padding:22px 18px;text-align:left;background:var(--paper);min-width:0;min-height:133px;border-radius:3px}.flow-node[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:white}.flow-node strong{display:block;font-size:23px;margin:0 0 6px}.flow-node span{font-size:13px;opacity:.85}.figure-note{color:var(--muted);font-size:12px;margin:10px 0 30px}
-.workbench{display:grid;grid-template-columns:225px minmax(0,1fr);gap:36px;padding:28px 0 40px;border-top:1px solid var(--line)}.panel-intro h2{font-size:24px;margin-top:8px}.panel-intro p{font-size:14px;color:var(--muted)}.panel-intro a{font-size:13px}.decision{border-bottom:1px solid var(--line);background:white}.decision summary{display:flex;align-items:center;gap:18px;list-style:none;padding:17px 20px;font-size:15px}.decision summary::-webkit-details-marker{display:none}.decision summary:after{content:'+';margin-left:auto;font-size:22px;color:var(--accent)}.decision[open] summary:after{content:'−'}.branch-number{font:13px ui-monospace,monospace;color:var(--accent);flex:none}.branch-body{padding:0 22px 18px 57px;font-size:14px}.branch-body .label{display:block}.action-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}.action-path>span:not(.arrow){border:1px solid var(--line);padding:5px 10px;background:var(--soft)}.arrow{color:var(--accent);font-size:20px}.branch-body p{margin-bottom:0}.capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px}.capability-group h3{font-size:13px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--accent);padding-bottom:8px;margin:0}.module-row{border-bottom:1px solid var(--line);padding:10px 0}.module-row p{margin:0;font-size:15px}.module-row a{font-weight:650;text-decoration:none}.module-condition{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:3px}.outcome{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.5fr);gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}.outcome>div{font-weight:650}.outcome p{margin:0}.outcome:last-child>div{color:var(--accent)}.searchline{display:flex;gap:12px;margin-bottom:18px;align-items:center}.searchline input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;min-width:0}.searchline span{font-size:12px;color:var(--muted);white-space:nowrap}.no-result{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}.flow-node{border:1px solid var(--line);padding:20px 16px;text-align:left;background:var(--paper);min-width:0;min-height:118px;border-radius:3px}.flow-node[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:white}.flow-node strong{display:block;font-size:21px;margin:0 0 6px;color:inherit}.flow-node span{font-size:13px;opacity:.85}.figure-note{color:var(--muted);font-size:12px;margin:10px 0 30px}
+.workbench{display:grid;grid-template-columns:225px minmax(0,1fr);gap:36px;padding:28px 0 40px;border-top:1px solid var(--line)}.panel-intro h2{font-size:24px;margin-top:8px}.panel-intro p{font-size:14px;color:var(--muted)}.panel-intro a{font-size:13px}.panel-body{font-size:15px}.panel-body h4{font-size:17px;margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--line);color:var(--accent)}.panel-body .rule{padding:6px 0 6px 14px;border-left:2px solid var(--line);margin:10px 0}.panel-body table{font-size:14px;background:white;border:1px solid var(--line)}.sub-head{font-size:16px;color:var(--accent);margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}.guardrails{margin-top:16px}.decision{border-bottom:1px solid var(--line);background:white}.decision summary{display:flex;align-items:center;gap:18px;list-style:none;padding:17px 20px;font-size:15px}.decision summary::-webkit-details-marker{display:none}.decision summary:after{content:'+';margin-left:auto;font-size:22px;color:var(--accent)}.decision[open] summary:after{content:'−'}.branch-number{font:13px ui-monospace,monospace;color:var(--accent);flex:none}.branch-body{padding:0 22px 18px 57px;font-size:14px}.branch-body .label{display:block}.action-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}.action-path>span:not(.arrow){border:1px solid var(--line);padding:5px 10px;background:var(--soft)}.arrow{color:var(--accent);font-size:20px}.branch-body p{margin-bottom:0}.capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px}.capability-group h3{font-size:13px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--accent);padding-bottom:8px;margin:0}.module-row{border-bottom:1px solid var(--line);padding:10px 0}.module-row p{margin:0;font-size:15px}.module-row a{font-weight:650;text-decoration:none}.module-condition{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:3px}.outcome{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.5fr);gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}.outcome>div{font-weight:650}.outcome p{margin:0}.outcome:last-child>div{color:var(--accent)}.searchline{display:flex;gap:12px;margin-bottom:18px;align-items:center}.searchline input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;min-width:0}.searchline span{font-size:12px;color:var(--muted);white-space:nowrap}.no-result{font-size:14px;color:var(--muted)}
 #changes{border-top:1px solid var(--line);padding-top:32px;margin-top:10px}.change-layout{max-width:74ch;font-size:15px}.change-layout .rule{padding-left:16px;border-left:2px solid var(--accent);margin:14px 0}.review{margin-top:24px;border:1px solid var(--line);padding:18px 22px;background:white}.review>summary{font-size:16px;font-weight:650}.review small{color:var(--muted)}.toolbar{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.toolbar select{background:var(--paper);padding:6px;border:1px solid var(--line)}#diff{overflow-x:auto}.d2h-wrapper{background:white;color:#222}.d2h-code-line-ctn{white-space:pre-wrap;overflow-wrap:anywhere}.d2h-code-side-line{width:100%}.d2h-wrapper td{padding:0}.d2h-wrapper a{color:var(--accent)}#diff-status{font-size:13px;color:var(--muted)}footer{font-size:12px;color:var(--muted);margin-top:35px}
 .reader{position:fixed;inset:0 0 0 auto;margin:0;border:0;border-left:1px solid var(--line);width:min(720px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;background:#fff;color:var(--ink);padding:0}.reader::backdrop{background:#12292e70}.reader-bar{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line)}.reader-bar span{font-size:12px;color:var(--muted)}.reader-bar button{border:1px solid var(--line);padding:5px 14px;border-radius:3px}.reference{padding:26px 32px 50px;max-width:100%}.reference>summary{list-style:none;font-size:30px;font-weight:700;pointer-events:none}.reference>summary::-webkit-details-marker{display:none}.reference-context{border-left:3px solid var(--accent);padding:10px 16px;background:var(--soft);margin:20px 0;font-size:14px}.reference-context p{margin:4px 0}.reference-context:has(>.label:only-child){display:none}.raw-source{margin:20px 0;font-size:13px;color:var(--muted)}.reading-body{max-width:40em;line-height:1.95;font-size:16px}.reading-body>h2:first-child{display:none}.reading-body h3{font-size:21px;border-top:1px solid var(--line);padding-top:25px;margin-top:30px}.reading-body p{margin:18px 0}.reading-body .rule{padding:8px 0 8px 15px;border-left:2px solid var(--line);margin:12px 0}.reading-body table{font-size:14px}
-@media(max-width:900px){.workbench{grid-template-columns:1fr;gap:18px}.panel-intro p{margin:6px 0}.flow-node strong{font-size:19px}.flow-node{padding:18px 12px}}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.workbench{grid-template-columns:1fr;gap:18px}.panel-intro p{margin:6px 0}.flow-node strong{font-size:19px}.flow-node{padding:18px 12px}}
 @media(max-width:600px){main{padding:25px 18px 45px}.topbar{padding:16px 18px}.topbar nav{gap:12px;font-size:12px}h1{font-size:34px}.hero{margin-bottom:25px}.figure-note{font-size:11px}.capability-grid{grid-template-columns:1fr}.decision summary{padding:14px 10px;gap:12px}.branch-body{padding:0 15px 15px 35px}.reference{padding:22px 20px}.reader-bar{padding:14px 20px}.outcome{gap:8px;font-size:13px}.reading-body{font-size:15px}.toolbar{font-size:13px}.review{padding:15px}.topbar .brand{letter-spacing:.05em}}
 @media(max-width:600px){.flow{grid-template-columns:1fr;gap:8px}.flow-node{min-height:0;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.flow-node strong{margin:0;font-size:18px}.flow-node span{text-align:right;font-size:12px}}
 .files{border-top:1px solid var(--line);padding-top:32px;margin:10px 0 30px}.map-sum{color:var(--muted);font-size:14px}.map-figure{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px}.map-figure svg{display:block;min-width:820px;width:100%;height:auto;color:var(--ink)}.map-figure .col{font:700 11px ui-monospace,monospace;fill:var(--accent);letter-spacing:.08em}.map-figure .n rect{fill:var(--paper);stroke:var(--line)}.map-figure .n[data-go]{cursor:pointer}.map-figure .n[data-go]:hover rect,.map-figure .n.on rect{stroke:var(--accent);stroke-width:2}.map-figure .hub rect{fill:var(--soft);stroke:var(--accent)}.map-figure .ext rect{stroke-dasharray:4 3}.map-figure .t{font:600 13px -apple-system,"PingFang SC",sans-serif;fill:currentColor}.map-figure .s{font:11px -apple-system,"PingFang SC",sans-serif;fill:var(--muted)}.map-figure .e{fill:none;stroke:var(--accent);stroke-width:1.3;marker-end:url(#ah);color:var(--accent);opacity:.75}.map-figure .e.d{stroke-dasharray:5 4}
@@ -468,14 +524,16 @@ a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit
 </style></head><body>
 <div class="topbar"><a class="brand" href="#overview">WORKFLOW / __VERSION__</a><nav aria-label="页面导航"><a href="#files">文件与引用</a><a href="#changes">本版变化</a><a href="#review">版本对比</a><a href="../README.md">使用说明</a></nav></div>
 <main data-source-digest="__DIGEST__">
-<header id="overview" class="hero"><h1>workflow 怎样处理一个请求</h1><p>下面三项对应 SKILL.md 里的三段规则，点选查看。每份参考的读取条件和全文也能在本页打开。<a href="__ROOT_LINK__">SKILL.md 原文</a></p></header>
+<header id="overview" class="hero"><h1>workflow 怎样处理一个请求</h1><p>下面四项对应 SKILL.md 里的沟通、执行、复盘与按需参考，点选查看。每份参考的读取条件和全文也能在本页打开。<a href="__ROOT_LINK__">SKILL.md 原文</a></p></header>
 <div class="flow" role="tablist" aria-label="选择要查看的规则">
-<button class="flow-node" id="tab-request" role="tab" aria-selected="true" aria-controls="panel-request" tabindex="0"><strong>本轮做到哪</strong><span>回答、直接做，还是先确认</span></button>
-<button class="flow-node" id="tab-capabilities" role="tab" aria-selected="false" aria-controls="panel-capabilities" tabindex="-1"><strong>读哪份参考</strong><span>缺什么读什么</span></button>
-<button class="flow-node" id="tab-outcomes" role="tab" aria-selected="false" aria-controls="panel-outcomes" tabindex="-1"><strong>何时继续或结束</strong><span>继续 · 恢复 · 交接 · 结束</span></button></div>
-<section class="workbench" role="tabpanel" id="panel-request" aria-labelledby="tab-request"><div class="panel-intro"><h2>本轮做到哪</h2><p>找到符合当前情况的一行，展开看本轮动作和停在哪里。</p></div><div>__DECISIONS__</div></section>
-<section class="workbench" role="tabpanel" id="panel-capabilities" aria-labelledby="tab-capabilities" hidden><div class="panel-intro"><h2>读哪份参考</h2><p>缺什么读什么，可以只读一份，也可以不读。点名称看全文。</p></div><div><div class="searchline"><input id="search" type="search" placeholder="搜索参考名称或正文" aria-label="搜索参考名称或正文"><span id="count" role="status"></span></div><div id="routing" class="capability-grid">__ROUTING__</div><p class="no-result" id="no-result" hidden>没有匹配的参考，换个词试试。</p></div></section>
-<section class="workbench" role="tabpanel" id="panel-outcomes" aria-labelledby="tab-outcomes" hidden><div class="panel-intro"><h2>何时继续或结束</h2><p>按当前状态找下一步。目标、交付和验收都成立才结束。</p></div><div>__OUTCOMES__</div></section>
+<button class="flow-node" id="tab-communicate" role="tab" aria-selected="true" aria-controls="panel-communicate" tabindex="0"><strong>沟通</strong><span>先推三件事 · 选择题 · 汇报</span></button>
+<button class="flow-node" id="tab-execute" role="tab" aria-selected="false" aria-controls="panel-execute" tabindex="-1"><strong>执行</strong><span>判断请求 · 推进与停止</span></button>
+<button class="flow-node" id="tab-retro" role="tab" aria-selected="false" aria-controls="panel-retro" tabindex="-1"><strong>复盘</strong><span>记忆 · 机制 · 改进提案</span></button>
+<button class="flow-node" id="tab-capabilities" role="tab" aria-selected="false" aria-controls="panel-capabilities" tabindex="-1"><strong>按需参考</strong><span>缺什么读什么 · 全文搜索</span></button></div>
+<section class="workbench" role="tabpanel" id="panel-communicate" aria-labelledby="tab-communicate"><div class="panel-intro"><h2>沟通</h2><p>力气花在沟通上：目标找准之前多花，开工之后要快。</p></div><div>__COMMUNICATE__</div></section>
+<section class="workbench" role="tabpanel" id="panel-execute" aria-labelledby="tab-execute" hidden><div class="panel-intro"><h2>执行</h2><p>先按当前情况分流，再按状态决定继续、交接或结束。</p></div><div>__DECISIONS__<h3 class="sub-head">推进与停止</h3>__OUTCOMES____GUARDRAILS__</div></section>
+<section class="workbench" role="tabpanel" id="panel-retro" aria-labelledby="tab-retro" hidden><div class="panel-intro"><h2>复盘</h2><p>有信号才复盘，记住偏好，重复失误先修机制。</p></div><div>__RETRO__</div></section>
+<section class="workbench" role="tabpanel" id="panel-capabilities" aria-labelledby="tab-capabilities" hidden><div class="panel-intro"><h2>按需参考</h2><p>按沟通、执行、复盘分组；缺什么读什么，点名称看全文。</p></div><div><div class="searchline"><input id="search" type="search" placeholder="搜索参考名称或正文" aria-label="搜索参考名称或正文"><span id="count" role="status"></span></div><div id="routing" class="capability-grid">__ROUTING__</div><p class="no-result" id="no-result" hidden>没有匹配的参考，换个词试试。</p></div></section>
 __FILEMAP__
 <section id="changes"><h2>本版变化</h2><div class="change-layout">__CHANGES__</div></section>
 <details id="review" class="review"><summary>版本对比</summary><p>上方“本版变化”取自 CHANGELOG。</p><div>__REVIEW_INFO__</div><div class="toolbar" id="diff-controls"><label>内容 <select id="scope"><option value="rules">技能规则与参考</option><option value="all">全部源码（含维护工具）</option></select></label><label>布局 <select id="layout"><option value="side-by-side">并排</option><option value="line-by-line">逐行</option></select></label></div><p id="diff-status" role="status"></p><div id="diff"></div></details>
