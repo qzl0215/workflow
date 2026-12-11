@@ -125,6 +125,36 @@ class SkillStructureTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             visual.render("```\nunclosed")
 
+    def test_renderer_handles_bold_blockquote_and_ordered_lists(self):
+        rendered = visual.render(
+            "正文含 **重点** 与 `**代码内不加粗**`。\n\n"
+            "> 引用一段话。\n\n"
+            "1. 第一步\n"
+            "2. 第二步\n"
+        )
+        self.assertIn("<strong>重点</strong>", rendered)
+        self.assertIn("<code>**代码内不加粗**</code>", rendered)
+        self.assertIn("<blockquote><p>引用一段话。</p></blockquote>", rendered)
+        self.assertIn("<ol><li>第一步</li><li>第二步</li></ol>", rendered)
+
+    def test_route_groups_reset_at_h2_and_homepage_covers_core_sections(self):
+        sources = {
+            "SKILL.md": (
+                "---\nversion: 9.0.0\n---\n# 工作流\n\n## 沟通\n\n先推三件事。\n\n"
+                "## 执行\n\n### 推进与停止\n\n| 状态 | 动作 |\n|---|---|\n| 完成 | 结束 |\n\n"
+                "## 复盘\n\n有信号才复盘。\n\n"
+                "## 按需读取\n\n| 何时读取 | 参考 |\n|---|---|\n| 需要时 | [参考](references/a.md) |\n"
+            ),
+            "references/a.md": "# 参考\n\n正文。\n",
+        }
+        groups = visual.route_groups(sources)
+        self.assertEqual(list(groups.keys()), ["按需参考"])
+        page, _ = visual.page_from_sources(sources)
+        self.assertIn("先推三件事。", page)
+        self.assertIn("有信号才复盘。", page)
+        self.assertIn('id="panel-communicate"', page)
+        self.assertIn('id="panel-retro"', page)
+
     def test_visual_routes_follow_source_conditions_and_supplementary_references(self):
         sources = {
             'SKILL.md': '# 入口\n\n| 缺口 | 参考 |\n|---|---|\n'
@@ -185,6 +215,14 @@ class FileMapTest(unittest.TestCase):
         self.assertEqual(len(routed), len(list((PACKAGE / "references").glob("*.md"))))
         nodes = set(re.findall(r'<g class="n [^"]*" data-go="([^"]+)"', section))
         self.assertLessEqual(routed, nodes)
+        self.assertIn('<h3>沟通</h3>', page)
+        self.assertIn('<h3>执行</h3>', page)
+        self.assertIn('<h3>复盘</h3>', page)
+        # Every scripts/* edge in the dependency SVG must be dashed (class="e d").
+        chart_y = re.search(r'<g class="n [^"]*" data-go="scripts/render_chart\.mjs"[^>]*><rect x="760" y="(\d+)"', section)
+        self.assertIsNotNone(chart_y)
+        center_y = int(chart_y.group(1)) + 28
+        self.assertRegex(section, rf'<path class="e d" d="M690 \d+ C 725 \d+, 725 {center_y}, 758 {center_y}"/>')
 
 
 if __name__ == "__main__":
