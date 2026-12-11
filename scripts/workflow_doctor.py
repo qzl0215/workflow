@@ -25,6 +25,18 @@ REQUIRED_REFERENCES = (
     "learn.md",
     "strategy.md",
 )
+BUNDLED_SKILLS = {
+    "web-mandarin": (
+        "web-mandarin.md",
+        "references/01-scanning-architecture.md",
+        "references/02-microcopy-components.md",
+        "references/03-tone-and-voice.md",
+        "references/04-typography-and-spacing.md",
+        "references/05-testing-and-iteration.md",
+        "references/06-prelaunch-checklist.md",
+        "references/playbook.html",
+    ),
+}
 REQUIRED_TEMPLATES = ("pages.html", "explorer.html", "chart-theme.json", "chart-examples.json")
 REQUIRED_RUNTIME_SCRIPTS = (
     "install.py",
@@ -41,6 +53,7 @@ EXPECTED_RUNTIME_FILES = frozenset(
         *(f"references/{name}" for name in REQUIRED_REFERENCES),
         *(f"templates/{name}" for name in REQUIRED_TEMPLATES),
         *(f"scripts/{name}" for name in REQUIRED_RUNTIME_SCRIPTS),
+        *(f"skills/{skill}/{name}" for skill, names in BUNDLED_SKILLS.items() for name in names),
     }
 )
 
@@ -215,6 +228,10 @@ def inspect_package(package: Path) -> tuple[list[str], list[str]]:
     if skill_files != [expected_skill]:
         rendered = ", ".join(relative(path, package) for path in skill_files) or "无"
         errors.append(f"必须且只能有根 SKILL.md；当前：{rendered}")
+    for name in BUNDLED_SKILLS:
+        entry = package / "skills" / name / f"{name}.md"
+        if entry.is_file() and install.skill_metadata(entry).get("name") != name:
+            errors.append(f"skills/{name}/{name}.md: frontmatter name 必须是 {name}")
 
     declared = targets | (source_only if full_source else frozenset())
     text_files: list[Path] = []

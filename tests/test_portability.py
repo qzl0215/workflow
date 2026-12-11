@@ -160,10 +160,38 @@ class PortabilityContractTest(unittest.TestCase):
             for action in ("install", "check", "update"):
                 result = run(action)
                 self.assertEqual(result.returncode, 0, result.stdout)
-            self.assertEqual(sorted(path.name for path in target.iterdir()), ["workflow"])
+            self.assertEqual(
+                sorted(path.name for path in target.iterdir()), ["web-mandarin", "workflow"]
+            )
+            alias = target / "web-mandarin"
+            self.assertTrue((alias / "SKILL.md").is_symlink())
+            self.assertIn("name: web-mandarin", (alias / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertTrue((alias / "references/02-microcopy-components.md").is_file())
             result = run("uninstall", "--yes")
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertEqual(list(target.iterdir()), [])
+
+    def test_installer_keeps_an_existing_same_name_skill_untouched(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "skills"
+            own = target / "web-mandarin"
+            own.mkdir(parents=True)
+            (own / "SKILL.md").write_text("---\nname: web-mandarin\n---\n", encoding="utf-8")
+            script = PACKAGE / "scripts/install.py"
+            outputs = []
+            for args in (("install",), ("uninstall", "--yes")):
+                result = subprocess.run(
+                    [sys.executable, "-B", str(script), *args, "--target", str(target)],
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertFalse(own.is_symlink())
+                self.assertTrue((own / "SKILL.md").is_file())
+                outputs.append(result.stdout)
+            self.assertIn("已有同名技能，未改动", outputs[0])
 
     def test_installer_check_rejects_a_second_discoverable_workflow(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -218,7 +246,7 @@ class PortabilityContractTest(unittest.TestCase):
             updated = invoke("update")
             self.assertEqual(updated.returncode, 0, updated.stdout)
             self.assertEqual(skill.read_bytes(), (PACKAGE / "SKILL.md").read_bytes())
-            self.assertEqual(sorted(p.name for p in target.iterdir()), ["workflow"])
+            self.assertEqual(sorted(p.name for p in target.iterdir()), ["web-mandarin", "workflow"])
             self.assertEqual(json.loads(manifest_path.read_text())["schema"], 1)
 
     def test_installer_sync_replaces_stale_copy_from_verified_latest_release(self) -> None:
@@ -265,7 +293,7 @@ class PortabilityContractTest(unittest.TestCase):
 
             self.assertEqual(synced.returncode, 0, synced.stdout)
             self.assertIn(f"version: {self.package_version()}", skill.read_text(encoding="utf-8"))
-            self.assertEqual(sorted(path.name for path in target.iterdir()), ["workflow"])
+            self.assertEqual(sorted(path.name for path in target.iterdir()), ["web-mandarin", "workflow"])
 
     def test_installer_sync_digest_failure_keeps_current_copy_untouched(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -312,7 +340,7 @@ class PortabilityContractTest(unittest.TestCase):
             self.assertNotEqual(synced.returncode, 0, synced.stdout)
             self.assertIn("SHA-256", synced.stdout)
             self.assertEqual(skill.read_bytes(), before)
-            self.assertEqual(sorted(path.name for path in target.iterdir()), ["workflow"])
+            self.assertEqual(sorted(path.name for path in target.iterdir()), ["web-mandarin", "workflow"])
 
     def test_installer_sync_repairs_same_version_payload_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -353,7 +381,7 @@ class PortabilityContractTest(unittest.TestCase):
 
             self.assertEqual(synced.returncode, 0, synced.stdout)
             self.assertEqual(frame.read_bytes(), (PACKAGE / "references/frame.md").read_bytes())
-            self.assertEqual(sorted(path.name for path in target.iterdir()), ["workflow"])
+            self.assertEqual(sorted(path.name for path in target.iterdir()), ["web-mandarin", "workflow"])
 
     def test_installer_sync_rejects_untrusted_release_metadata_without_replacement(self) -> None:
         cases = (
@@ -397,7 +425,7 @@ class PortabilityContractTest(unittest.TestCase):
                 self.assertNotEqual(synced.returncode, 0, synced.stdout)
                 self.assertIn(expected, synced.stdout)
                 self.assertEqual(skill.read_bytes(), before)
-                self.assertEqual(sorted(path.name for path in target.iterdir()), ["workflow"])
+                self.assertEqual(sorted(path.name for path in target.iterdir()), ["web-mandarin", "workflow"])
 
     def test_bridge_keeps_legacy_payload_and_rejects_unsafe_runtime_manifests(self) -> None:
         installer = load_installer_module()

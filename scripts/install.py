@@ -734,10 +734,70 @@ def install(parent: Path, *, update: bool, source_root: Path = SOURCE) -> int:
     return 0
 
 
+def bundled_skill_names(package: Path) -> list[str]:
+    root = package / "skills"
+    if not root.is_dir():
+        return []
+    return sorted(path.name for path in root.iterdir() if (path / f"{path.name}.md").is_file())
+
+
+def bundled_alias_links(parent: Path, name: str) -> dict[str, Path]:
+    """Entries of the direct-call directory: SKILL.md plus every sibling of the entry file."""
+    bundled = parent / NAME / "skills" / name
+    relative_root = Path("..") / NAME / "skills" / name
+    links = {"SKILL.md": relative_root / f"{name}.md"}
+    for entry in sorted(bundled.iterdir()):
+        if entry.name != f"{name}.md":
+            links[entry.name] = relative_root / entry.name
+    return links
+
+
+def is_bundled_alias(parent: Path, name: str) -> bool:
+    alias = parent / name
+    entry = alias / "SKILL.md"
+    bundled = parent / NAME / "skills" / name / f"{name}.md"
+    return (
+        alias.is_dir()
+        and not alias.is_symlink()
+        and entry.is_symlink()
+        and entry.resolve() == bundled.resolve()
+    )
+
+
+def link_bundled_skills(parent: Path) -> None:
+    """Hosts only discover <skills>/<name>/SKILL.md, so give each sub-skill a directory of links."""
+    for name in bundled_skill_names(parent / NAME):
+        alias = parent / name
+        bundled = parent / NAME / "skills" / name
+        owned = is_bundled_alias(parent, name)
+        if not owned and (alias.exists() or alias.is_symlink()):
+            print(f"已有同名技能，未改动：{alias}；要改用随包版本，先移走它再运行 check")
+            continue
+        try:
+            alias.mkdir(exist_ok=owned)
+            for entry, target in bundled_alias_links(parent, name).items():
+                link = alias / entry
+                if not link.is_symlink():
+                    link.symlink_to(target, target_is_directory=(bundled / target.name).is_dir())
+        except OSError as exc:
+            print(f"未能创建 {name} 直接入口：{exc}；可手动用 {bundled}/{name}.md 作为 {alias}/SKILL.md")
+            continue
+        if not owned:
+            print(f"{name} 可直接调用：{alias}")
+
+
 def uninstall(parent: Path, confirmed: bool) -> int:
     destination = parent / NAME
     if not confirmed:
         return fail("卸载需要 --yes；操作会永久删除活动 workflow")
+    for name in bundled_skill_names(destination):
+        if is_bundled_alias(parent, name):
+            alias = parent / name
+            for link in alias.iterdir():
+                if link.is_symlink():
+                    link.unlink()
+            if not any(alias.iterdir()):
+                alias.rmdir()
     if destination.is_symlink():
         destination.unlink()
     elif destination.is_dir():
@@ -1182,12 +1242,14 @@ def main() -> int:
     if parent == SOURCE or SOURCE in parent.parents:
         return fail("target 不能是源码包或其子目录")
     destination = parent / NAME
-    if args.action == "install":
-        return install(parent, update=False)
-    if args.action == "update":
-        return install(parent, update=True)
-    if args.action == "sync":
-        return sync_latest(parent, args.release_api)
+    if args.action in {"install", "update", "sync"}:
+        if args.action == "sync":
+            result = sync_latest(parent, args.release_api)
+        else:
+            result = install(parent, update=args.action == "update")
+        if not result:
+            link_bundled_skills(parent)
+        return result
     if args.action == "enable-auto-update":
         return enable_auto_update(
             parent,
@@ -1198,10 +1260,10 @@ def main() -> int:
         return uninstall(parent, args.yes)
     if not destination.is_dir():
         return fail(f"未找到安装：{destination}")
-    result = run_check(destination)
-    if result:
-        return result
-    return ensure_unique_install(parent)
+    result = run_check(destination) or ensure_unique_install(parent)
+    if not result:
+        link_bundled_skills(parent)
+    return result
 
 
 if __name__ == "__main__":
