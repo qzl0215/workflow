@@ -18,6 +18,7 @@ REQUIRED_REFERENCES = (
     "frame.md",
     "plan.md",
     "prove.md",
+    "principles.md",
     "diagnose.md",
     "deliver.md",
     "report.md",

@@ -38,6 +38,7 @@ SOURCE_ONLY_FILES = frozenset(
         "tests/test_observe.py",
         "tests/test_page_check.py",
         "docs/workflow-visual-map.html",
+        "docs/pstack-map.md",
         "docs/assets/diff2html/diff2html.min.js",
         "docs/assets/diff2html/diff2html.min.css",
         "docs/assets/diff2html/LICENSE.md",
