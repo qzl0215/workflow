@@ -25,7 +25,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 |---|---|---|
 | Non-negotiables：汇报里点名用到的原则和它改变的决定 | [原则](../references/principles.md)开头“点名” | 6.10.0 |
 | Non-negotiables：首条消息复述目标和最小改动 | 入口“沟通”已有（三件事、我的理解），不重复 | 不收：workflow 原有写法覆盖 |
-| Non-negotiables：跑一下就能定的岔路，做原型不去问 | [原则](../references/principles.md)“可回退的事不等人”；原型做法见第 2 批 | 6.10.0 |
+| Non-negotiables：跑一下就能定的岔路，做原型不去问 | [原则](../references/principles.md)“不卡在人身上”；原型做法见第 2 批 | 6.10.0 |
 | Non-negotiables：按任务类型指到各技能 | 入口按任务类型指路 | 第 2 批 |
 | Principles 索引 | [原则](../references/principles.md) | 6.10.0 |
 | Autonomy：可回退的直接做，不可逆的先停 | 入口“授权底线”不变；只吸收“授权内不停、跑一下能定的不问” | 6.10.0 |
@@ -41,30 +41,30 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 
 | pstack 原名 | 中文叫法 |
 |---|---|
-| Laziness Protocol | 最小改动 |
-| Foundational Thinking | 先定数据形状 |
-| Redesign from First Principles | 按从头设计来改 |
-| Attack the Premise | 先验前提 |
+| Laziness Protocol | 懒惰协议 |
+| Foundational Thinking | 先打地基 |
+| Redesign from First Principles | 按第一性原理重设计 |
+| Attack the Premise | 攻击前提 |
 | Subtract Before You Add | 先减后加 |
 | Minimize Reader Load | 减轻读者负担 |
-| Outcome-Oriented Execution | 直奔终态 |
+| Outcome-Oriented Execution | 以结果为准 |
 | Experience First | 体验优先 |
-| Exhaust the Design Space | 多做几版再定 |
-| Build the Lever | 先造工具 |
-| Model the Domain | 把领域写进结构 |
-| Boundary Discipline | 校验放在边界 |
-| Type System Discipline | 让类型挡住错 |
-| Make Operations Idempotent | 操作可重跑 |
-| Migrate Callers Then Delete Legacy APIs | 迁完就删旧接口 |
-| Separate Before Serializing Shared State | 先分开，再排队 |
-| Prove It Works | 在真东西上验 |
+| Exhaust the Design Space | 穷尽设计空间 |
+| Build the Lever | 造杠杆 |
+| Model the Domain | 给领域建模 |
+| Boundary Discipline | 守住边界 |
+| Type System Discipline | 类型纪律 |
+| Make Operations Idempotent | 操作幂等 |
+| Migrate Callers Then Delete Legacy APIs | 迁完调用方就删旧接口 |
+| Separate Before Serializing Shared State | 先分离，再串行 |
+| Prove It Works | 证明它能用 |
 | Fix Root Causes | 修根因 |
-| Sequence Work into Verifiable Units | 一步一验 |
+| Sequence Work into Verifiable Units | 排成可验证的小步 |
 | Test Behavior, Not Implementation | 测行为，不测实现 |
-| Explain the Number | 讲清这个数 |
-| Guard the Context Window | 护住上下文 |
-| Never Block on the Human | 可回退的事不等人 |
-| Encode Lessons in Structure | 教训写进结构 |
+| Explain the Number | 解释这个数 |
+| Guard the Context Window | 守住上下文窗口 |
+| Never Block on the Human | 不卡在人身上 |
+| Encode Lessons in Structure | 把教训写进结构 |
 
 ## 22 套做法 `poteto-mode/playbooks/`
 
