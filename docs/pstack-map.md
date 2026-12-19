@@ -117,7 +117,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | create-formal-verification-skill / maintain-formal-verification-skill | 给项目生成并维护形式化验证 | [验证技能](../references/verify-kit.md)；`/statechart` 改成“把反例讲成步骤、通过时画状态图”，工具由宿主和项目定 | 6.12.0 |
 | technical-writing / unslop | 技术文档写法、去 AI 腔 | [文档写作](../references/writing.md)；英文专属的规则（冠词、-ing、连字符）换成中文对应的，编号保留；界面文案仍按 web-mandarin | 6.12.0 |
 | reflect | 从会话里提炼长期教训 | [复盘](../references/learn.md)“存什么”和“从会话里提炼教训”；“改插件缓存前先复制”改成“改源码仓库，不改安装副本” | 6.10.0 / 6.12.0 |
-| no-prose | 给代理看的文字能做成检查的都做成检查 | [复盘](../references/learn.md)“清理给代理看的文字”；消融评测只在用户点名时跑，本技能自己按贡献指南不跑 | 6.12.0 |
+| no-prose | 给代理看的文字能做成检查的都做成检查 | [复盘](../references/learn.md)“清理给代理看的文字”；消融评测说清用量、等用户批准再跑，本技能自己按贡献指南不跑 | 6.12.0 |
 | automate-me | 把用户的工作习惯写成技能 | [复盘](../references/learn.md)“把工作习惯写成技能”；日常偏好仍记进记忆 | 6.12.0 |
 | sharpen / reframe / in-your-own-words / bro | 把任务做深、换成行家的词、复述目标、说人话 | [由宽到窄](../references/frame.md)“复述目标”“把任务做深”“换成行家的词”；[汇报](../references/report.md)“说人话” | 6.12.0 |
 | typescript-best-practices | TypeScript 写法 | [TypeScript](../references/typescript.md)：16 条规则和每条的示例 | 6.12.0 |
