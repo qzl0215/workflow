@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "workflow",
-  "version": "6.12.1",
+  "version": "6.12.2",
   "entrypoint": "SKILL.md",
   "runtime": {
     "files": {
       "LICENSE": "sha256:6f56797263fb6d17252bfd325544640f0c173926558345975fed3973b1c7fc45",
       "NOTICE.md": "sha256:790c96003c04c002a7fefac928b86ca28719c353bea582aef3fc0609d8350c87",
-      "SKILL.md": "sha256:7dd1bba828ea6c9686166587a2339bcbac2d935c272b96c1e7ec7adaa6d99929",
+      "SKILL.md": "sha256:6bab172098be01d6ed4ddc6a5307baf444ab5c882a100d183c6de8e4cc4e19b4",
       "references/deliver.md": "sha256:c98beed9ede57e98b4f090ab77a432dedba66d62e3943c313cfd28410a50ece0",
       "references/diagnose.md": "sha256:5758b7e0938e6fa46b66524af283c0646e1be7a958ef467c9d921f620dcdcbd7",
       "references/explain.md": "sha256:043ba8fba91e7f17c68bf3fe52dded09164944c67c63f30c79b08f9d1f140e58",
@@ -21,7 +21,7 @@
       "references/playbooks-run.md": "sha256:f948816c2436e2565f40afd6a549504415ca39c7b6aea21bd27e5d3e70c7dcad",
       "references/playbooks-ship.md": "sha256:3478c9b249ff70f576305b7b03a29837c2a81a415421386e6969a72ae5409a54",
       "references/principles.md": "sha256:78362cb2193862dbff01c005a62e64328fe8206be0207ead73f3d721ef1b9d41",
-      "references/prove.md": "sha256:3d36797f9130dfa59d7cb43625154621943f7e140605c2602e9fe914c49aadbd",
+      "references/prove.md": "sha256:0223bf46b4aeeb75dec739683ce1bbef04dff5dcd114bcc7cd8bc0ec94515cca",
       "references/report.md": "sha256:f3e4b40d2af72f6c3784fc4b92088c2c9485f2a6513e624deb83706392d47904",
       "references/strategy.md": "sha256:0bef217cc13e884837bd47492641e814fafb46b560576e66de9e961a956d17d1",
       "references/team.md": "sha256:30c9c6b0969891218d5e6bf34d44a5d168b606ea7519b0d1a1012692078232d8",
