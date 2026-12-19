@@ -7,7 +7,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 - **冲突时**：沟通主线、授权底线、先止血、防线建议、交付前核对按 workflow 原有写法；其余以 pstack 为准。
 - **不自动跟上游**：上游更新后，对比 0.15.51 到新版本的差异，逐项补进本清单和对应分册。
 
-状态：`6.10.0` 已并入该版本；`第 2 批`、`第 3 批` 已排期未做；`不收` 后面写原因。
+状态：`6.10.0`、`6.11.0` 已并入该版本；`第 3 批` 已排期未做；`不收` 后面写原因。
 
 ## 第 1 批（6.10.0）改掉的现有规则
 
@@ -25,16 +25,16 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 |---|---|---|
 | Non-negotiables：汇报里点名用到的原则和它改变的决定 | [原则](../references/principles.md)开头“点名” | 6.10.0 |
 | Non-negotiables：首条消息复述目标和最小改动 | 入口“沟通”已有（三件事、我的理解），不重复 | 不收：workflow 原有写法覆盖 |
-| Non-negotiables：跑一下就能定的岔路，做原型不去问 | [原则](../references/principles.md)“不卡在人身上”；原型做法见第 2 批 | 6.10.0 |
-| Non-negotiables：按任务类型指到各技能 | 入口按任务类型指路 | 第 2 批 |
+| Non-negotiables：跑一下就能定的岔路，做原型不去问 | [原则](../references/principles.md)“不卡在人身上”；原型做法见[造](../references/playbooks-build.md)“原型” | 6.10.0 / 6.11.0 |
+| Non-negotiables：按任务类型指到各技能 | 入口“按需读取”的协作行和“按任务类型的做法”表；Cursor 专属技能（deslop、control-ui 等）不带，改写成“用宿主能操作它的工具” | 6.11.0 |
 | Principles 索引 | [原则](../references/principles.md) | 6.10.0 |
 | Autonomy：可回退的直接做，不可逆的先停 | 入口“授权底线”不变；只吸收“授权内不停、跑一下能定的不问” | 6.10.0 |
-| Autonomy：可以说不，给真实判断 | 执行分册 | 第 2 批 |
-| Subagents：按角色定模型档位、默认新开子代理、自己对子代理的活负责 | 执行分册，写成相对档位，不写死型号 | 第 2 批 |
+| Autonomy：可以说不，给真实判断 | 入口“主动纠偏” | 6.11.0 |
+| Subagents：按角色定模型档位、默认新开子代理、自己对子代理的活负责 | [执行](../references/plan.md)“派发与并行”，写成相对档位，不写死型号 | 6.11.0 |
 | Writing the reply：短句、先说对用户变了什么、每个说法带证据或标签 | 证据标签已进[验真](../references/prove.md)“证明走到第几级”；其余进汇报分册 | 6.10.0 / 第 3 批 |
-| Playbooks 索引 | 入口按任务类型指路 | 第 2 批 |
-| `worker.md` 子代理守则 | 验收标准不加码、拦要有证据已进[验真](../references/prove.md)“谁来验”；其余进执行分册 | 6.10.0 / 第 2 批 |
-| `references/bugbot-triage.md` 评审机器人意见的分拣 | 随“盯合并请求”做法 | 第 2 批 |
+| Playbooks 索引 | 入口“按任务类型的做法” | 6.11.0 |
+| `worker.md` 子代理守则 | [协作](../references/team.md)“子代理守则”逐条收；验收标准和拦截门槛也在[验真](../references/prove.md)“谁来验” | 6.11.0 |
+| `references/bugbot-triage.md` 评审机器人意见的分拣 | [落地](../references/playbooks-ship.md)“评审意见分拣”，11 种模式逐条收 | 6.11.0 |
 | `scripts/`（watch-pr、worktree-audit、bootstrap） | — | 不收：GitHub 和 Cursor 专属脚本，方法随对应做法收 |
 
 ## 24 条原则（全部 6.10.0，位置都在[原则](../references/principles.md)）
@@ -68,47 +68,47 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 
 ## 22 套做法 `poteto-mode/playbooks/`
 
-全部排在第 2 批，落成一组按任务类型的做法分册，入口加一张指路表。已提前并入的部分单独标出。
+全部在 6.11.0 并入，一套一节，按任务类型分成五份分册，入口“按任务类型的做法”一表指路。
 
-| pstack 原名 | 中文叫法 | 状态 |
+| pstack 原名 | 中文叫法与位置 | 状态 |
 |---|---|---|
-| Investigation | 调查 | 第 2 批 |
-| Bug fix | 修 bug | 第 2 批；“便宜才先写失败测试”已进 6.10.0 |
-| Perf issue | 提速 | 第 2 批；数字怎么验已进 6.10.0 |
-| Hillclimb | 持续调优 | 第 2 批 |
-| Runtime forensics | 运行时取证 | 第 2 批 |
-| Trace forensics | 追踪文件取证 | 第 2 批 |
-| Feature | 做功能 | 第 2 批 |
-| Refactoring | 重构 | 第 2 批 |
-| Prototype | 原型 | 第 2 批 |
-| Visual parity | 像素级对齐 | 第 2 批 |
-| Authoring a skill | 写技能 | 第 2 批 |
-| Eval | 评测 | 第 2 批 |
-| Babysit | 盯合并请求 | 第 2 批 |
-| Shipping | 落地一串合并请求 | 第 2 批；“写的人不验”“结论只管验过的那一版”已进 6.10.0 |
-| Autonomous run | 无人值守运行 | 第 2 批 |
-| Autopilot-full | 全自动到合并 | 第 2 批；按 workflow 授权底线，不自行合并 |
-| Autopilot-stack | 全自动到待合并 | 第 2 批 |
-| Session pickup | 接手上一个会话 | 第 2 批 |
-| Pause safely | 安全暂停 | 第 2 批 |
-| Multi-phase plan | 多阶段计划 | 第 2 批 |
-| Worktree cleanup | 清理工作树 | 第 2 批 |
-| Opening a PR | 开合并请求 | 第 2 批 |
+| Investigation | 调查：[查清楚](../references/playbooks-find.md)“调查” | 6.11.0 |
+| Bug fix | 修 bug：[修与调](../references/playbooks-change.md)“修 bug” | 6.11.0 |
+| Perf issue | 性能问题：[修与调](../references/playbooks-change.md)“性能问题” | 6.11.0 |
+| Hillclimb | 爬坡：[修与调](../references/playbooks-change.md)“爬坡” | 6.11.0 |
+| Runtime forensics | 运行时取证：[查清楚](../references/playbooks-find.md)“运行时取证” | 6.11.0 |
+| Trace forensics | 追踪取证：[查清楚](../references/playbooks-find.md)“追踪取证” | 6.11.0 |
+| Feature | 功能：[造](../references/playbooks-build.md)“功能” | 6.11.0 |
+| Refactoring | 重构：[修与调](../references/playbooks-change.md)“重构” | 6.11.0 |
+| Prototype | 原型：[造](../references/playbooks-build.md)“原型” | 6.11.0 |
+| Visual parity | 视觉一致：[造](../references/playbooks-build.md)“视觉一致” | 6.11.0 |
+| Authoring a skill | 写技能：[造](../references/playbooks-build.md)“写技能” | 6.11.0 |
+| Eval | 评测：[造](../references/playbooks-build.md)“评测” | 6.11.0 |
+| Babysit | 看护：[落地](../references/playbooks-ship.md)“看护” | 6.11.0 |
+| Shipping | 落地：[落地](../references/playbooks-ship.md)“落地” | 6.11.0 |
+| Autonomous run | 自主运行：[长跑与接手](../references/playbooks-run.md)“自主运行” | 6.11.0 |
+| Autopilot-full | 全程自动驾驶：[落地](../references/playbooks-ship.md)“全程自动驾驶” | 6.11.0；合并与否按 workflow 授权底线 |
+| Autopilot-stack | 自动驾驶到待合并：[落地](../references/playbooks-ship.md)“自动驾驶到待合并” | 6.11.0 |
+| Session pickup | 会话接手：[长跑与接手](../references/playbooks-run.md)“会话接手” | 6.11.0 |
+| Pause safely | 安全暂停：[长跑与接手](../references/playbooks-run.md)“安全暂停” | 6.11.0 |
+| Multi-phase plan | 多阶段计划：[长跑与接手](../references/playbooks-run.md)“多阶段计划” | 6.11.0 |
+| Worktree cleanup | 清理工作树：[长跑与接手](../references/playbooks-run.md)“清理工作树” | 6.11.0；`worktree-audit.sh` 不带，清点方法逐条收 |
+| Opening a PR | 开合并请求：[落地](../references/playbooks-ship.md)“开合并请求” | 6.11.0 |
 
 ## 技能 `skills/`
 
 | pstack 技能 | 讲什么 | 去向 | 状态 |
 |---|---|---|---|
 | benchmark-checklist | 量出的数先过七问 | [验真](../references/prove.md)“量出的数” | 6.10.0 |
-| blast-radius | 改动会碰坏别处的什么 | 证明分五级已进[验真](../references/prove.md)“证明走到第几级”；步骤进做法分册 | 6.10.0 / 第 2 批 |
+| blast-radius | 改动会碰坏别处的什么 | [验真](../references/prove.md)“证明走到第几级”和“爆炸半径” | 6.10.0 / 6.11.0 |
 | correct | 把重复犯的错做成检查 | [复盘](../references/learn.md)“同一问题再次出现” | 6.10.0 |
 | tdd | 便宜才先写失败测试 | [执行](../references/plan.md)“派发与并行” | 6.10.0 |
-| architect | 写代码前先画两种形状 | 执行分册 | 第 2 批 |
-| arena | 同题多做，选底稿再嫁接 | 执行分册 | 第 2 批 |
-| swarm | 分片并发，汇成一份报告 | 执行分册 | 第 2 批 |
-| interrogate | 多个对手找错，只留跑得出来的 | 执行分册 | 第 2 批 |
-| no-comments | 删注释，把约束做成检查 | 执行分册；项目另有约定的从项目 | 第 2 批 |
-| figure-it-out | 没有现成做法时自己设计一套 | 做法分册 | 第 2 批 |
+| architect | 写代码前先画两种形状 | [协作](../references/team.md)“画架构” | 6.11.0 |
+| arena | 同题多做，选底稿再嫁接 | [协作](../references/team.md)“竞技场” | 6.11.0 |
+| swarm | 分片并发，汇成一份报告 | [协作](../references/team.md)“蜂群” | 6.11.0 |
+| interrogate | 多个对手找错，只留跑得出来的 | [协作](../references/team.md)“拷问” | 6.11.0 |
+| no-comments | 删注释，把约束做成检查 | [协作](../references/team.md)“不留注释”；项目另有约定的从项目 | 6.11.0 |
+| figure-it-out | 没有现成做法时自己设计一套 | [长跑与接手](../references/playbooks-run.md)“自己想办法” | 6.11.0 |
 | show-me-your-work | 长任务的决策记录 | 长任务分册 | 第 3 批 |
 | recall | 开工前找回最近的工作上下文 | 长任务分册 | 第 3 批 |
 | ketchup | 把用户离开后的变化讲给他 | 长任务分册；形态按 workflow 汇报 | 第 3 批 |
@@ -122,7 +122,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | sharpen / reframe / in-your-own-words / bro | 把任务做深、换成行家的词、复述目标、说人话 | 沟通分册，不和三件事冲突的收 | 第 3 批 |
 | typescript-best-practices | TypeScript 写法 | 第 3 批时细读再定收不收 | 第 3 批 |
 | statechart | 用 TLA+ 或 Lean 画状态图 | — | 不收：要另装 Java 等运行环境；“把反例讲成代码里的几步”随形式化验证收 |
-| setup-pstack | 配各角色用哪个模型 | — | 不收：写死 Cursor 的模型配置；档位思路第 2 批写成相对档位 |
+| setup-pstack | 配各角色用哪个模型 | — | 不收：写死 Cursor 的模型配置；档位思路已在 6.11.0 写成相对档位 |
 | make-bot-ui / ketchup-video | Cursor 自动化界面、汇报视频 | — | 不收：Cursor 专属功能 |
 | poteto-help | pstack 自己的使用帮助 | — | 不收：workflow 的 README 承担；其中“怎么写提示”第 3 批时看有无独有方法 |
 
@@ -130,8 +130,8 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 
 | pstack 的内容 | 去向 | 状态 |
 |---|---|---|
-| `agents/poteto-agent.md` | — | 不收：Cursor 子代理定义；“子代理开工先读守则”的机制第 2 批收 |
-| `agents/comment-sicko.md` | 随 no-comments | 第 2 批 |
+| `agents/poteto-agent.md` | “子代理开工先读守则”收进[协作](../references/team.md)“子代理守则” | 6.11.0；Cursor 子代理定义本身不收 |
+| `agents/comment-sicko.md` | [协作](../references/team.md)“删注释评审的规矩” | 6.11.0 |
 | `automations/benny/` | — | 不收：Cursor 自动化和聊天工具专属；复现并修复的方法随“修 bug”收 |
 | `docs/guide/`、`README.md` | “验法跟着改动走”已进[验真](../references/prove.md)“说完成前”；其余是给人看的教程 | 6.10.0 / 不收 |
 | `docs/harness/claude-code.md` | — | 不收：宿主适配说明 |

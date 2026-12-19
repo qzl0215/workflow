@@ -28,6 +28,11 @@ AI 从精简的 [技能入口](SKILL.md) 判断当前请求、按需读取参考
 - [验真](references/prove.md)要求说明证明走到第几级；结论只给通过、通过附备注、不通过三种，判不了的说无法判定；写的人不验自己的改动；新检查先见过它报错；量出的数先过七问。
 - 同类失误再犯时按[复盘](references/learn.md)的四级修法，先改结构和检查，最后才写规则。
 
+6.11.0 是第 2 批“按任务类型的做法与多代理协作”：
+
+- 22 套做法一套一节，按任务类型分成五份：[查清楚](references/playbooks-find.md)、[修与调](references/playbooks-change.md)、[造](references/playbooks-build.md)、[落地](references/playbooks-ship.md)、[长跑与接手](references/playbooks-run.md)。入口按任务类型指路，对不上的大活走“自己想办法”。
+- [协作](references/team.md)收子代理守则、画架构、竞技场、蜂群、拷问、不留注释；[执行](references/plan.md)按角色写模型档位，默认新开子代理；[验真](references/prove.md)加“爆炸半径”。
+
 ## 复盘与项目记忆
 
 项目保存具体业务规则、决定及实现事实；当前任务保存进度和恢复信息；workflow 提供查找、判断、更新的方法。按问题从项目已有入口定向查找，区分“应该怎样”和“实际怎样”。事实缺失补到原责任位置，旧决定被替代时说明关系；不复制第二份知识库，不把猜测写成政策。
