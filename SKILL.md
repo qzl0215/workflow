@@ -1,7 +1,7 @@
 ---
 name: workflow
 description: 与用户高效沟通、保持良好的执行习惯，把真实目标高质量地做成，并越用越懂用户。沟通：新功能、改版、上生产或方向不清的事，先查清真实背景、补全画面，用好选的选择题（关键信息看得懂，收益和代价说得准）帮用户收窄目标、选定方案；做、改或评审给人看的页面（报告、说明、工作台、可视化、HTML demo、交互原型）或对标样页，给团队定战略、拆目标、画战略屋，用户说 grill-me、要求先问清楚或挑战方案时也用。执行：小事和已确认的工作直接做，拿到真证据再说完成，按授权交付；用户说诊断时先复现、找根因，先止血再修源头。复盘：用户纠正或做出取舍后记住，同类问题再次出现时改进做法。纯事实问答直接回答；讨论和审查不自动授权实施。
-version: 6.11.0
+version: 6.12.0
 author: zhonglin
 license: MIT
 ---
@@ -88,7 +88,7 @@ license: MIT
 
 ## 按需读取
 
-先定交付物。用户指定形式就照做；只说“画一下”“讲清楚”时，选读者最短时间看懂的形式，聊天里的图或短表够用就不做页面。缺什么读什么。宿主有专门技能时在对应环节调用；跨会话恢复用项目已有记录。
+先定交付物：用户指定形式就照做；只说“画一下”时选最快看懂的形式，聊天里的图或短表够用就不做页面。缺什么读什么。
 
 ### 沟通
 
@@ -97,8 +97,10 @@ license: MIT
 | 走大事流程或用户要求质询 | [由宽到窄](references/frame.md) |
 | 要用户在几种做法里选，结论和证据需要分层讲清，或大事做完要汇报 | [汇报](references/report.md) |
 | 要做、改或评审页面、离线 HTML、可点击原型，照样页做一页，给用户看样张、示意或比稿，或要画数据图 | [页面设计](references/visual-demo.md) |
-| 撰写、优化或评审网页端中文文案（首屏、按钮、表单校验、空状态、报错、弹窗、中英混排） | [web-mandarin](skills/web-mandarin/web-mandarin.md)，也可直接用 `web-mandarin` 调用 |
+| 撰写、优化或评审网页端中文文案（首屏、按钮、表单校验、空状态、报错、弹窗、中英混排） | [web-mandarin](skills/web-mandarin/web-mandarin.md) |
 | 给团队或业务定一期战略、拆目标、排重点，或说到战略屋、北极星、OKR、季度目标、路线图 | [战略屋](references/strategy.md) |
+| 讲怎么运作、为什么这样，或教人弄懂 | [讲解](references/explain.md) |
+| 写文档、合并请求或提交说明，去 AI 腔 | [文档写作](references/writing.md) |
 
 ### 执行
 
@@ -110,6 +112,7 @@ license: MIT
 | 证据只有测试通过或局部结果，输入或环境变了，同一目标再次失败，结论靠转述或来源冲突，新写了检查，代码要合并或发布，要报一个量出的数 | [验真](references/prove.md) |
 | 用户说诊断 | [诊断](references/diagnose.md) |
 | 提交、合并、发布、部署或外部写入 | [交付](references/deliver.md) |
+| 读或改 `.ts`、`.tsx` | [TypeScript](references/typescript.md) |
 
 ### 按任务类型的做法
 
@@ -122,6 +125,8 @@ license: MIT
 | 功能、原型、视觉一致、写技能、评测 | [造](references/playbooks-build.md) |
 | 开合并请求、看护、落地、自动驾驶 | [落地](references/playbooks-ship.md) |
 | 自主运行、多阶段计划、暂停、接手、清理工作树、自己想办法 | [长跑与接手](references/playbooks-run.md) |
+| 留决策记录、开工前找回背景、给离开的人补进展 | [长任务](references/long-run.md) |
+| 给项目造或维护功能验证、形式化验证技能 | [验证技能](references/verify-kit.md) |
 
 ### 复盘
 
