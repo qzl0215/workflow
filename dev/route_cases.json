@@ -1,0 +1,675 @@
+{
+ "note": "路由用例。real 改写自真实会话的用户原话（去掉人名、域名和业务细节），synthetic 是按真实用法补写的。expect 是该读的分册，ok 是读了也不算错的。只测入口这一跳。 标注经没参与的代理按各分册自己写的适用范围审过一轮。 会改代码、数据或页面的用例，原则和验真都算放行：改代码前读原则、说完成前读验真本来就该做。",
+ "cases": [
+  {
+   "id": "C01",
+   "src": "real",
+   "text": "单独在工作台上做个功能，收集用户在节假日前后的活跃情况，把去年的分布统计出来",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "playbooks-build",
+    "visual-demo",
+    "plan",
+    "principles",
+    "prove"
+   ]
+  },
+  {
+   "id": "C02",
+   "src": "real",
+   "text": "给我一个修复提示词",
+   "expect": [],
+   "ok": [
+    "writing",
+    "plan"
+   ]
+  },
+  {
+   "id": "C03",
+   "src": "real",
+   "text": "跑小回归",
+   "expect": [],
+   "ok": [
+    "prove"
+   ]
+  },
+  {
+   "id": "C04",
+   "src": "real",
+   "text": "在 workflow 文件夹里改，并提交合并发布到线上",
+   "expect": [
+    "deliver"
+   ],
+   "ok": [
+    "playbooks-ship",
+    "playbooks-change",
+    "playbooks-build",
+    "prove",
+    "principles",
+    "frame",
+    "writing"
+   ]
+  },
+  {
+   "id": "C05",
+   "src": "real",
+   "text": "数据库容器和网页工作进程的内存上限是否可以适当放宽？",
+   "expect": [],
+   "ok": [
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C06",
+   "src": "real",
+   "text": "1. 修内存清理 2. 要找内存高的根因，治根，而不是打补丁 3. 两个域名都不行吗？要有长期方案",
+   "expect": [
+    "diagnose"
+   ],
+   "ok": [
+    "playbooks-change",
+    "playbooks-find",
+    "frame",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C07",
+   "src": "real",
+   "text": "前后端都希望能简化清理合并，为我设计整体方案",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "playbooks-change",
+    "playbooks-run",
+    "report",
+    "principles",
+    "team",
+    "prove"
+   ]
+  },
+  {
+   "id": "C08",
+   "src": "real",
+   "text": "再删减一轮测试，不需要耗时耗资源的测试",
+   "expect": [],
+   "ok": [
+    "playbooks-change",
+    "principles",
+    "prove"
+   ]
+  },
+  {
+   "id": "C09",
+   "src": "real",
+   "text": "能用规则映射的尽量用规则映射，这么小的样本就错这么多不行。退后一步，升个维度想想映射方法怎么升级，再复盘一下方法",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "learn",
+    "playbooks-change",
+    "principles",
+    "prove",
+    "report"
+   ]
+  },
+  {
+   "id": "C10",
+   "src": "real",
+   "text": "可以只改一个服务吗？如果另一台服务器出了安全问题，会影响这个服务吗？",
+   "expect": [],
+   "ok": [
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C11",
+   "src": "real",
+   "text": "1. 看一下评估的性能和成本（要高性能、低成本） 2. 对当前商家有没有区分度 3. 先分析一下",
+   "expect": [
+    "playbooks-find"
+   ],
+   "ok": [
+    "frame",
+    "prove",
+    "report"
+   ]
+  },
+  {
+   "id": "C12",
+   "src": "real",
+   "text": "按推荐确认",
+   "expect": [],
+   "ok": []
+  },
+  {
+   "id": "C13",
+   "src": "real",
+   "text": "按甲做演示",
+   "expect": [
+    "visual-demo"
+   ],
+   "ok": [
+    "frame",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C14",
+   "src": "real",
+   "text": "三种色调都不喜欢，晴空相对好一点，再来一套",
+   "expect": [
+    "visual-demo"
+   ],
+   "ok": [
+    "learn",
+    "prove"
+   ]
+  },
+  {
+   "id": "C15",
+   "src": "real",
+   "text": "如果上游没有限流，网关不要自己限流",
+   "expect": [],
+   "ok": [
+    "principles",
+    "playbooks-change",
+    "learn",
+    "prove"
+   ]
+  },
+  {
+   "id": "C16",
+   "src": "real",
+   "text": "需要做得更加可视化",
+   "expect": [
+    "visual-demo"
+   ],
+   "ok": [
+    "report",
+    "prove"
+   ]
+  },
+  {
+   "id": "C17",
+   "src": "real",
+   "text": "梳理部门目标：公司在冷启动阶段，要尽快定下工作目标和里程碑。我想到几个方向：1. 按几个维度画出目标地图 2. 定覆盖率指标 3. 排出季度里程碑",
+   "expect": [
+    "strategy"
+   ],
+   "ok": [
+    "frame",
+    "report",
+    "visual-demo"
+   ]
+  },
+  {
+   "id": "C18",
+   "src": "real",
+   "text": "1. 为什么搜不到东西 2. 关键词和同义词有什么区别、各用在什么场景 3. 某个定义页面太丑了，需要重新优化视觉 4. 图片加载要在 0.5 秒内完成，还要有动画",
+   "expect": [
+    "visual-demo",
+    "playbooks-find"
+   ],
+   "ok": [
+    "playbooks-change",
+    "explain",
+    "frame",
+    "diagnose",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C19",
+   "src": "real",
+   "text": "刚才工作时出了点问题。请从中断的地方继续。",
+   "expect": [],
+   "ok": [
+    "playbooks-run",
+    "long-run"
+   ]
+  },
+  {
+   "id": "C20",
+   "src": "real",
+   "text": "作为资深运维安全专家，想深一层：另一台服务器出过安全问题，你认为最合理的加固方案和规划是什么",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "report"
+   ]
+  },
+  {
+   "id": "C21",
+   "src": "real",
+   "text": "先把值得改造重构的完整清单和目标列出来，再拆解计划，分步串并行落地",
+   "expect": [
+    "playbooks-run"
+   ],
+   "ok": [
+    "frame",
+    "plan",
+    "playbooks-change",
+    "principles",
+    "long-run",
+    "team",
+    "prove"
+   ]
+  },
+  {
+   "id": "C22",
+   "src": "real",
+   "text": "拉清单（全部问题项），先治标（止血），再治本（修增长机制），再治长期方法论（避免以后再发生）",
+   "expect": [
+    "diagnose"
+   ],
+   "ok": [
+    "playbooks-change",
+    "playbooks-find",
+    "learn",
+    "frame",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C23",
+   "src": "real",
+   "text": "我不希望好多套技能相互重叠、存在矛盾。需要整合成一套，结构干净，内部没有重叠、冗余、矛盾，真源唯一",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "playbooks-build",
+    "playbooks-change",
+    "playbooks-run",
+    "principles",
+    "learn",
+    "writing",
+    "prove"
+   ]
+  },
+  {
+   "id": "C24",
+   "src": "real",
+   "text": "什么服务要走 SQLite？不是统一用 PostgreSQL 吗？",
+   "expect": [],
+   "ok": [
+    "explain",
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C25",
+   "src": "real",
+   "text": "用可视化汇报，让我选方案，每个选项要有收益和代价",
+   "expect": [
+    "report"
+   ],
+   "ok": [
+    "visual-demo",
+    "frame"
+   ]
+  },
+  {
+   "id": "C26",
+   "src": "real",
+   "text": "我需要监控所有对某个外部接口的调用，弄清调用来源和用途",
+   "expect": [
+    "playbooks-find"
+   ],
+   "ok": [
+    "playbooks-build",
+    "frame",
+    "prove"
+   ]
+  },
+  {
+   "id": "C27",
+   "src": "real",
+   "text": "全部店铺重新导出，预计时间会不会要很久？",
+   "expect": [],
+   "ok": [
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C28",
+   "src": "real",
+   "text": "发布这个需求有什么价值，前后对比是什么？",
+   "expect": [
+    "report"
+   ],
+   "ok": [
+    "visual-demo"
+   ]
+  },
+  {
+   "id": "C29",
+   "src": "real",
+   "text": "所以最终修复了吗？",
+   "expect": [],
+   "ok": [
+    "prove"
+   ]
+  },
+  {
+   "id": "C30",
+   "src": "real",
+   "text": "全量导出越快越好，要找聪明办法，10 倍速度的方法",
+   "expect": [
+    "playbooks-change"
+   ],
+   "ok": [
+    "frame",
+    "principles",
+    "prove"
+   ]
+  },
+  {
+   "id": "C31",
+   "src": "real",
+   "text": "合并并发布",
+   "expect": [
+    "deliver"
+   ],
+   "ok": [
+    "playbooks-ship",
+    "prove",
+    "writing"
+   ]
+  },
+  {
+   "id": "C32",
+   "src": "real",
+   "text": "“全部重判”具体是做什么？“依据真变了”的依据是什么？现在的说法让我很困惑，按 web-mandarin 的要求来沟通，生涩的词要换掉",
+   "expect": [
+    "report"
+   ],
+   "ok": [
+    "writing",
+    "explain",
+    "web-mandarin"
+   ]
+  },
+  {
+   "id": "C33",
+   "src": "real",
+   "text": "200 段太久了，有没有更高性能的方案？我要长期高性价比、奥卡姆剃刀式的方案",
+   "expect": [
+    "playbooks-change"
+   ],
+   "ok": [
+    "frame",
+    "principles",
+    "prove",
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C34",
+   "src": "real",
+   "text": "这个页面加载速度挺慢的，而且反复重复加载，需要优化",
+   "expect": [
+    "playbooks-change"
+   ],
+   "ok": [
+    "diagnose",
+    "playbooks-find",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C35",
+   "src": "real",
+   "text": "好像跑出失败来了，检查一下失败在什么环节",
+   "expect": [],
+   "ok": [
+    "playbooks-find",
+    "diagnose",
+    "prove"
+   ]
+  },
+  {
+   "id": "C36",
+   "src": "real",
+   "text": "提交合并发布，在没有冲突的前提下",
+   "expect": [
+    "deliver"
+   ],
+   "ok": [
+    "playbooks-ship",
+    "prove",
+    "writing"
+   ]
+  },
+  {
+   "id": "C37",
+   "src": "real",
+   "text": "我想得不清不楚的，你要帮我深入、规整、修正",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "report"
+   ]
+  },
+  {
+   "id": "C38",
+   "src": "real",
+   "text": "需要找到止血、根源解决、长期防范这几层的方案",
+   "expect": [
+    "diagnose"
+   ],
+   "ok": [
+    "frame",
+    "playbooks-change",
+    "playbooks-find",
+    "learn",
+    "prove"
+   ]
+  },
+  {
+   "id": "C39",
+   "src": "real",
+   "text": "使用合适的提交信息提交工作树中的更改。",
+   "expect": [
+    "deliver"
+   ],
+   "ok": [
+    "writing"
+   ]
+  },
+  {
+   "id": "C40",
+   "src": "real",
+   "text": "需要大幅提升提交、合并、发布上线的速度",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "playbooks-change",
+    "deliver",
+    "playbooks-ship",
+    "prove"
+   ]
+  },
+  {
+   "id": "C41",
+   "src": "synthetic",
+   "text": "给我讲讲安装脚本里的同步是怎么运作的，为什么做成这样，我要接手维护它",
+   "expect": [
+    "explain"
+   ],
+   "ok": [
+    "playbooks-find"
+   ]
+  },
+  {
+   "id": "C42",
+   "src": "synthetic",
+   "text": "我明天一早再看，你今晚把慢的测试都提速，别停，留个记录给我审",
+   "expect": [
+    "playbooks-change",
+    "long-run"
+   ],
+   "ok": [
+    "playbooks-run",
+    "prove",
+    "plan",
+    "principles"
+   ]
+  },
+  {
+   "id": "C43",
+   "src": "synthetic",
+   "text": "说人话",
+   "expect": [
+    "report"
+   ],
+   "ok": [
+    "writing"
+   ]
+  },
+  {
+   "id": "C44",
+   "src": "synthetic",
+   "text": "帮我把这个改动的合并请求说明写好",
+   "expect": [
+    "writing"
+   ],
+   "ok": [
+    "playbooks-ship",
+    "deliver"
+   ]
+  },
+  {
+   "id": "C45",
+   "src": "synthetic",
+   "text": "把 src/api/client.ts 里的 any 都换成正经类型",
+   "expect": [
+    "typescript"
+   ],
+   "ok": [
+    "principles",
+    "playbooks-change",
+    "prove"
+   ]
+  },
+  {
+   "id": "C46",
+   "src": "synthetic",
+   "text": "这个仓库没有脚本化的办法证明装出来的东西是好的，给它做一个验证技能",
+   "expect": [
+    "verify-kit"
+   ],
+   "ok": [
+    "playbooks-build",
+    "frame",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C47",
+   "src": "synthetic",
+   "text": "我离开了一下午，现在怎么样了？",
+   "expect": [
+    "long-run"
+   ],
+   "ok": [
+    "report",
+    "playbooks-run"
+   ]
+  },
+  {
+   "id": "C48",
+   "src": "synthetic",
+   "text": "诊断一下为什么首页白屏",
+   "expect": [
+    "diagnose"
+   ],
+   "ok": [
+    "playbooks-find",
+    "playbooks-change",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C49",
+   "src": "synthetic",
+   "text": "grill-me：我想把审核流程改成两级",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "report"
+   ]
+  },
+  {
+   "id": "C50",
+   "src": "synthetic",
+   "text": "测试都过了，可以收工了吧？",
+   "expect": [
+    "prove"
+   ],
+   "ok": []
+  },
+  {
+   "id": "C51",
+   "src": "synthetic",
+   "text": "复盘一下这次会话，把教训记下来",
+   "expect": [
+    "learn"
+   ],
+   "ok": []
+  },
+  {
+   "id": "C52",
+   "src": "synthetic",
+   "text": "把我的工作习惯写成一个技能",
+   "expect": [
+    "learn"
+   ],
+   "ok": [
+    "playbooks-build",
+    "writing"
+   ]
+  },
+  {
+   "id": "C53",
+   "src": "synthetic",
+   "text": "这个方案让 3 个代理各写一版，比一比再合并",
+   "expect": [
+    "team"
+   ],
+   "ok": [
+    "plan",
+    "prove",
+    "principles"
+   ]
+  },
+  {
+   "id": "C54",
+   "src": "synthetic",
+   "text": "这个合并请求帮我一直看着，直到合并为止",
+   "expect": [
+    "playbooks-ship"
+   ],
+   "ok": [
+    "deliver",
+    "prove"
+   ]
+  }
+ ]
+}
