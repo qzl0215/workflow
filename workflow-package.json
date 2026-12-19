@@ -7,9 +7,9 @@
     "files": {
       "LICENSE": "sha256:6f56797263fb6d17252bfd325544640f0c173926558345975fed3973b1c7fc45",
       "NOTICE.md": "sha256:790c96003c04c002a7fefac928b86ca28719c353bea582aef3fc0609d8350c87",
-      "SKILL.md": "sha256:14e3f2e3bee7c44647d19f5c8de8149f87dde16427d1893ac7333a2715ef1195",
+      "SKILL.md": "sha256:7dd1bba828ea6c9686166587a2339bcbac2d935c272b96c1e7ec7adaa6d99929",
       "references/deliver.md": "sha256:c98beed9ede57e98b4f090ab77a432dedba66d62e3943c313cfd28410a50ece0",
-      "references/diagnose.md": "sha256:391b634ea44ae92a949a270dbec6b66e85f641cda8fcb5d107ed30a50184088e",
+      "references/diagnose.md": "sha256:5758b7e0938e6fa46b66524af283c0646e1be7a958ef467c9d921f620dcdcbd7",
       "references/explain.md": "sha256:043ba8fba91e7f17c68bf3fe52dded09164944c67c63f30c79b08f9d1f140e58",
       "references/frame.md": "sha256:a333193b1b479af1f907e54a4b425b7315740173e5c83ce3bda109b8ef5ee259",
       "references/learn.md": "sha256:5403eafa51740fbeeb8170925861591987329eee0354ebfa42efa2a3c1ed108a",

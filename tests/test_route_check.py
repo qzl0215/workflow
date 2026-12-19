@@ -13,8 +13,8 @@ spec.loader.exec_module(route)
 
 class RouteCheckTest(unittest.TestCase):
     def test_normalize_keeps_reference_names(self):
-        got = route.normalize(["references/frame.md", "prove.md", "skills/web-mandarin/web-mandarin.md", "SKILL.md"])
-        self.assertEqual(got, ["frame", "prove", "web-mandarin"])
+        got = route.normalize(["references/frame.md", "prove.md", "skills/web-mandarin/web-mandarin.md", "SKILL.md", "report"])
+        self.assertEqual(got, ["frame", "prove", "report", "web-mandarin"])
 
     def test_score_splits_missed_and_extra(self):
         case = {"expect": ["frame"], "ok": ["report"]}

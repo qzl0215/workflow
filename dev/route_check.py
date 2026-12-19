@@ -32,7 +32,7 @@ PROMPT = """你已经加载了技能 workflow。下面是它的入口文件 SKIL
 处理这条请求的整个过程中，按技能的指路，你会读哪些分册？只列你真的会去读的，一份都不用读就给空数组。
 只输出一行 JSON，不要别的文字：{{"reads": ["references/xxx.md"]}}"""
 
-NAME = re.compile(r"(?:references/)?([a-z0-9-]+)\.md")
+NAME = re.compile(r"([A-Za-z0-9-]+)(?:\.md)?$")
 
 
 def normalize(paths: list[str]) -> list[str]:
@@ -41,7 +41,7 @@ def normalize(paths: list[str]) -> list[str]:
         if "web-mandarin" in p:
             out.append("web-mandarin")
             continue
-        m = NAME.search(p)
+        m = NAME.search(p.strip())
         if m and m.group(1) != "SKILL":
             out.append(m.group(1))
     return sorted(set(out))
@@ -77,6 +77,7 @@ def run(args: argparse.Namespace) -> int:
     if args.rescore:
         by_id = {c["id"]: c for c in cases}
         results = json.loads(Path(args.rescore).read_text(encoding="utf-8"))
+        results = [r for r in results if r["id"] in by_id]
         for r in results:
             if r["reads"] is not None:
                 r.update(score(by_id[r["id"]], r["reads"]))
