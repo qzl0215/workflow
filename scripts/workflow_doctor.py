@@ -25,6 +25,11 @@ REQUIRED_REFERENCES = (
     "playbooks-build.md",
     "playbooks-ship.md",
     "playbooks-run.md",
+    "long-run.md",
+    "explain.md",
+    "verify-kit.md",
+    "writing.md",
+    "typescript.md",
     "diagnose.md",
     "deliver.md",
     "report.md",
@@ -65,8 +70,8 @@ EXPECTED_RUNTIME_FILES = frozenset(
 )
 
 MAX_ENTRYPOINT_LINES = 150
-MAX_ENTRYPOINT_CHARS = 10_000
-MAX_REFERENCE_LINES = 2_000
+MAX_ENTRYPOINT_CHARS = 10_500
+MAX_REFERENCE_LINES = 3_000
 MAX_REFERENCE_FILE_LINES = 250
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 MAX_TEXT_FILE_BYTES = 2 * 1024 * 1024

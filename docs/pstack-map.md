@@ -7,7 +7,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 - **冲突时**：沟通主线、授权底线、先止血、防线建议、交付前核对按 workflow 原有写法；其余以 pstack 为准。
 - **不自动跟上游**：上游更新后，对比 0.15.51 到新版本的差异，逐项补进本清单和对应分册。
 
-状态：`6.10.0`、`6.11.0` 已并入该版本；`第 3 批` 已排期未做；`不收` 后面写原因。
+状态：`6.10.0`、`6.11.0`、`6.12.0` 已并入该版本；`不收` 后面写原因。
 
 ## 第 1 批（6.10.0）改掉的现有规则
 
@@ -31,7 +31,7 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | Autonomy：可回退的直接做，不可逆的先停 | 入口“授权底线”不变；只吸收“授权内不停、跑一下能定的不问” | 6.10.0 |
 | Autonomy：可以说不，给真实判断 | 入口“主动纠偏” | 6.11.0 |
 | Subagents：按角色定模型档位、默认新开子代理、自己对子代理的活负责 | [执行](../references/plan.md)“派发与并行”，写成相对档位，不写死型号 | 6.11.0 |
-| Writing the reply：短句、先说对用户变了什么、每个说法带证据或标签 | 证据标签已进[验真](../references/prove.md)“证明走到第几级”；其余进汇报分册 | 6.10.0 / 第 3 批 |
+| Writing the reply：短句、先说对用户变了什么、每个说法带证据或标签 | 证据标签在[验真](../references/prove.md)“证明走到第几级”；句子写法在[文档写作](../references/writing.md) | 6.10.0 / 6.12.0 |
 | Playbooks 索引 | 入口“按任务类型的做法” | 6.11.0 |
 | `worker.md` 子代理守则 | [协作](../references/team.md)“子代理守则”逐条收；验收标准和拦截门槛也在[验真](../references/prove.md)“谁来验” | 6.11.0 |
 | `references/bugbot-triage.md` 评审机器人意见的分拣 | [落地](../references/playbooks-ship.md)“评审意见分拣”，11 种模式逐条收 | 6.11.0 |
@@ -109,22 +109,22 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | interrogate | 多个对手找错，只留跑得出来的 | [协作](../references/team.md)“拷问” | 6.11.0 |
 | no-comments | 删注释，把约束做成检查 | [协作](../references/team.md)“不留注释”；项目另有约定的从项目 | 6.11.0 |
 | figure-it-out | 没有现成做法时自己设计一套 | [长跑与接手](../references/playbooks-run.md)“自己想办法” | 6.11.0 |
-| show-me-your-work | 长任务的决策记录 | 长任务分册 | 第 3 批 |
-| recall | 开工前找回最近的工作上下文 | 长任务分册 | 第 3 批 |
-| ketchup | 把用户离开后的变化讲给他 | 长任务分册；形态按 workflow 汇报 | 第 3 批 |
-| how / why / teach | 讲清怎么运作、为什么这样、让人真懂 | 调查与讲解分册 | 第 3 批 |
-| create-verification-skill / maintain-verification-skill | 给项目生成并维护功能验证清单 | 验证清单分册 | 第 3 批 |
-| create-formal-verification-skill / maintain-formal-verification-skill | 给项目生成并维护形式化验证 | 验证清单分册；只收方法，不带工具 | 第 3 批 |
-| technical-writing / unslop | 技术文档写法、去 AI 腔 | 文档写作分册；中文用语仍以 web-mandarin 为准 | 第 3 批 |
-| reflect | 从会话里提炼长期教训 | “半年后还成立才留”已进[复盘](../references/learn.md)“存什么”；其余进复盘 | 6.10.0 / 第 3 批 |
-| no-prose | 给代理看的文字能做成检查的都做成检查 | 复盘分册 | 第 3 批 |
-| automate-me | 把用户的工作习惯写成技能 | 复盘分册；改技能仍要用户批准 | 第 3 批 |
-| sharpen / reframe / in-your-own-words / bro | 把任务做深、换成行家的词、复述目标、说人话 | 沟通分册，不和三件事冲突的收 | 第 3 批 |
-| typescript-best-practices | TypeScript 写法 | 第 3 批时细读再定收不收 | 第 3 批 |
+| show-me-your-work | 长任务的决策记录 | [长任务](../references/long-run.md)“决策记录”；`log.sh` 不带，清洗规则（去制表符和换行、公式字符加引号）写进正文 | 6.12.0 |
+| recall | 开工前找回最近的工作上下文 | [长任务](../references/long-run.md)“找回背景” | 6.12.0 |
+| ketchup | 把用户离开后的变化讲给他 | [长任务](../references/long-run.md)“补进展”；几个选项之间的决定按入口五格 | 6.12.0 |
+| how / why / teach | 讲清怎么运作、为什么这样、让人真懂 | [讲解](../references/explain.md) | 6.12.0 |
+| create-verification-skill / maintain-verification-skill | 给项目生成并维护功能验证清单 | [验证技能](../references/verify-kit.md)；示例的“搜索”一份全译，“新建笔记”一份只留它独有的两条要点 | 6.12.0 |
+| create-formal-verification-skill / maintain-formal-verification-skill | 给项目生成并维护形式化验证 | [验证技能](../references/verify-kit.md)；`/statechart` 改成“把反例讲成步骤、通过时画状态图”，工具由宿主和项目定 | 6.12.0 |
+| technical-writing / unslop | 技术文档写法、去 AI 腔 | [文档写作](../references/writing.md)；英文专属的规则（冠词、-ing、连字符）换成中文对应的，编号保留；界面文案仍按 web-mandarin | 6.12.0 |
+| reflect | 从会话里提炼长期教训 | [复盘](../references/learn.md)“存什么”和“从会话里提炼教训”；“改插件缓存前先复制”改成“改源码仓库，不改安装副本” | 6.10.0 / 6.12.0 |
+| no-prose | 给代理看的文字能做成检查的都做成检查 | [复盘](../references/learn.md)“清理给代理看的文字”；消融评测说清用量、等用户批准再跑，本技能自己按贡献指南不跑 | 6.12.0 |
+| automate-me | 把用户的工作习惯写成技能 | [复盘](../references/learn.md)“把工作习惯写成技能”；日常偏好仍记进记忆 | 6.12.0 |
+| sharpen / reframe / in-your-own-words / bro | 把任务做深、换成行家的词、复述目标、说人话 | [由宽到窄](../references/frame.md)“复述目标”“把任务做深”“换成行家的词”；[汇报](../references/report.md)“说人话” | 6.12.0 |
+| typescript-best-practices | TypeScript 写法 | [TypeScript](../references/typescript.md)：16 条规则和每条的示例 | 6.12.0 |
 | statechart | 用 TLA+ 或 Lean 画状态图 | — | 不收：要另装 Java 等运行环境；“把反例讲成代码里的几步”随形式化验证收 |
 | setup-pstack | 配各角色用哪个模型 | — | 不收：写死 Cursor 的模型配置；档位思路已在 6.11.0 写成相对档位 |
 | make-bot-ui / ketchup-video | Cursor 自动化界面、汇报视频 | — | 不收：Cursor 专属功能 |
-| poteto-help | pstack 自己的使用帮助 | — | 不收：workflow 的 README 承担；其中“怎么写提示”第 3 批时看有无独有方法 |
+| poteto-help | pstack 自己的使用帮助 | “怎么写提示”进 README“怎么给代理下任务”；其余是 pstack 自己的安装和索引 | 6.12.0 / 不收 |
 
 ## 其他
 
