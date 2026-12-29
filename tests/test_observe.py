@@ -85,6 +85,21 @@ class ObserveTest(unittest.TestCase):
         self.assertEqual([skill["name"] for skill in observed["skills"]], ["page-craft"])
         self.assertFalse(observed["loaded"])
 
+    def test_corrections_of_the_method_are_counted_by_message_and_session(self):
+        load = user(BASE + "workflow\n\n# 工作流")
+        self.session([user("开始"), load, user("为什么这么慢，是不是用了笨办法"), user("怎么要这么久"),
+                      user("要抓大放小，不能畏难就挑小改动"), user("继续")], "a")
+        self.session([user("开始"), load, user("要从根源上改，不是点状修复")], "b")
+        self.session([user("开始"), load, user("看下根上下文"), user("端口写死在哪"), user("价格偏离均值的有多少"),
+                      user("初心者也能懂"), user("页面做减法")], "c")
+        self.session([user("是不是笨办法")], "not-loaded")
+        sessions = [observe.observe_session(path) for path in sorted((self.projects / "project").glob("*.jsonl"))]
+        summary = observe.summarize(sessions, [])
+        self.assertEqual({kind: summary["friction_messages"][kind] for kind in ("dumb_way", "off_goal", "point_fix")},
+                         {"dumb_way": 2, "off_goal": 1, "point_fix": 1})
+        self.assertEqual(summary["friction_sessions"]["dumb_way"], 1)
+        self.assertEqual(summary["loaded_user_messages"], 13)
+
     def test_error_streak_ignores_host_noise_and_counts_repeated_inputs(self):
         events = [user("修一下"), user(BASE + "workflow\n\n# 工作流")]
         for index in range(3):

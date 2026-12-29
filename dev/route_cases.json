@@ -338,7 +338,8 @@
    "text": "全部店铺重新导出，预计时间会不会要很久？",
    "expect": [],
    "ok": [
-    "playbooks-find"
+    "playbooks-find",
+    "plan"
    ]
   },
   {
@@ -371,7 +372,8 @@
    "ok": [
     "frame",
     "principles",
-    "prove"
+    "prove",
+    "plan"
    ]
   },
   {
@@ -669,6 +671,119 @@
    "ok": [
     "deliver",
     "prove"
+   ]
+  },
+  {
+   "id": "C55",
+   "src": "real",
+   "text": "总感觉这里有过拟合，调几条规则错误率不可能降这么多",
+   "expect": [
+    "prove"
+   ],
+   "ok": [
+    "learn",
+    "playbooks-find",
+    "diagnose",
+    "frame"
+   ]
+  },
+  {
+   "id": "C56",
+   "src": "real",
+   "text": "打分要升级，但要可泛化地升级，注意不要过拟合，避免越改越乱",
+   "expect": [
+    "prove"
+   ],
+   "ok": [
+    "frame",
+    "principles",
+    "playbooks-change",
+    "plan"
+   ]
+  },
+  {
+   "id": "C57",
+   "src": "real",
+   "text": "先修再上线。修掉这几类错，换一批商品再盲判，合格了再请你放行",
+   "expect": [
+    "prove"
+   ],
+   "ok": [
+    "deliver",
+    "playbooks-change",
+    "playbooks-build",
+    "principles",
+    "diagnose",
+    "team"
+   ]
+  },
+  {
+   "id": "C58",
+   "src": "synthetic",
+   "text": "分类提示词又判错了三个，改一下提示词",
+   "expect": [
+    "prove"
+   ],
+   "ok": [
+    "playbooks-change",
+    "diagnose",
+    "principles",
+    "writing",
+    "learn"
+   ]
+  },
+  {
+   "id": "C59",
+   "src": "synthetic",
+   "text": "看看这套流程还有什么值得做的，挑出来",
+   "expect": [
+    "frame"
+   ],
+   "ok": [
+    "playbooks-find",
+    "report"
+   ]
+  },
+  {
+   "id": "C60",
+   "src": "synthetic",
+   "text": "客服说金额又差一分，修好后更新问题记录，告诉我能不能关",
+   "expect": [
+    "prove",
+    "learn",
+    "deliver"
+   ],
+   "ok": [
+    "diagnose",
+    "playbooks-change",
+    "principles"
+   ]
+  },
+  {
+   "id": "C61",
+   "src": "real",
+   "text": "为什么这么慢，是不是用了笨办法",
+   "expect": [
+    "plan"
+   ],
+   "ok": [
+    "diagnose",
+    "playbooks-change",
+    "learn",
+    "report"
+   ]
+  },
+  {
+   "id": "C62",
+   "src": "synthetic",
+   "text": "规则改好了，把全部 7 万件商品重跑一遍",
+   "expect": [
+    "plan"
+   ],
+   "ok": [
+    "prove",
+    "deliver",
+    "team"
    ]
   }
  ]

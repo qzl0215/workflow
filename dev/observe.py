@@ -45,6 +45,9 @@ HOST_NOISE = re.compile(
     r"requested permissions|haven't granted|[Ii]nterrupted by user|[Cc]ancelled|sibling tool call", re.S)
 FRICTION = {
     "rework": re.compile(r"过度简化|不够深|没理解|跑偏|不是我想要|不是我要的|做大了|我说的是|理解错|重新来"),
+    "dumb_way": re.compile(r"笨办法|聪明(?:的)?(?:办法|方法|方式)|硬数|为什么这么慢|怎么这么慢|怎么跑这么慢|要(?:用)?这么久|重活慢活"),
+    "off_goal": re.compile(r"偏离(?:了)?(?:主)?(?:目标|方向|重点|初衷)|陷在细节|抓大放小|畏难"),
+    "point_fix": re.compile(r"点状|小缝小补|打补丁|(?:不要|别|不能|是不是)写死|一个案例改|见微知著|从根(?:源|本)?上"),
     "still_failing": re.compile(r"还是不行|还是没|还是报|又错|又失败|没生效|没有生效|怎么还|还是一样|为什么又|没解决"),
 }
 EXTERNAL_WRITE = re.compile(
@@ -249,6 +252,9 @@ def summarize(sessions: list[dict], references: list[str]) -> dict:
         "skills_by_sessions": dict(skills.most_common()),
         "friction_sessions": {kind: sum(any(hit["kind"] == kind for hit in item["friction"]) for item in loaded)
                               for kind in FRICTION},
+        "friction_messages": {kind: sum(hit["kind"] == kind for item in loaded for hit in item["friction"])
+                              for kind in FRICTION},
+        "loaded_user_messages": sum(item["user_messages"] for item in loaded),
         "error_streak_sessions": sum(bool(item["error_streaks"]) for item in loaded),
         "external_write_sessions": sum(bool(item["external_writes"]) for item in loaded),
         "choices": sum(len(item["choices"]) for item in loaded),
@@ -308,6 +314,12 @@ def render(summary: dict) -> str:
         f"待人工复核的线索（仅 {SKILL} 会话）：返工措辞 {summary['friction_sessions']['rework']}，"
         f"仍失败措辞 {summary['friction_sessions']['still_failing']}，连续 {STREAK}+ 次真实报错 {summary['error_streak_sessions']}，"
         f"外部写入命令 {summary['external_write_sessions']}")
+    said, where = summary["friction_messages"], summary["friction_sessions"]
+    lines.append(
+        f"用户在纠正做法，按措辞数、待人工复核（仅 {SKILL} 会话，用户消息 {summary['loaded_user_messages']}，次数 / 会话数）："
+        f"嫌慢或笨办法 {said['dumb_way']} / {where['dumb_way']}，"
+        f"偏离主目标或挑小的 {said['off_goal']} / {where['off_goal']}，"
+        f"只修一个点 {said['point_fix']} / {where['point_fix']}")
     lines.append(
         f"选择题 {summary['choices']} 道：提到至少 {ACCOUNTS_ENOUGH} 本账的 {summary['choices_with_accounts']}，"
         f"用户没点现成选项、自己打字的 {summary['choices_typed']}")
