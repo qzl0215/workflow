@@ -444,7 +444,7 @@ def file_map(read, manifest_text: str) -> str:
         named = ''.join(f'<span class="chip ext">{esc(n)} · 外部技能</span>' for n in externals
                         if f'`{n}`' in body and ('装有' in body)) if f.startswith('references/') else ''
         read_link = (f'<a class="map-read" href="#{anchor(f)}">阅读全文</a>'
-                     if f == 'SKILL.md' or (f.startswith(('references/', 'templates/')) and f.endswith('.md')) else '')
+                     if f == 'SKILL.md' or (f.startswith('references/') and f.endswith('.md')) else '')
         panels += (f'<section class="map-panel" data-path="{esc(f)}" data-out="{esc(json.dumps(outs[f]))}" data-in="{esc(json.dumps(main_in))}" hidden>'
                    f'<span class="label">{esc(f)} · {badge}{lines}</span><h3>{esc(title(f))}</h3>{lead}'
                    f'<div class="map-rels"><div><span class="label">引用它的文件</span>'

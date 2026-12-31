@@ -1,5 +1,5 @@
 {
- "note": "路由用例。real 改写自真实会话的用户原话（去掉人名、域名和业务细节），synthetic 是按真实用法补写的。expect 是该读的分册，ok 是读了也不算错的。只测入口这一跳。 标注经没参与的代理按各分册自己写的适用范围审过一轮。 会改代码、数据或页面的用例，原则和验真都算放行：改代码前读原则、说完成前读验真本来就该做。",
+ "note": "路由用例。real 改写自真实会话的用户原话（去掉人名、域名和业务细节），synthetic 是按真实用法补写的。expect 是该读的分册，ok 是读了也不算错的。只测入口这一跳。 标注经没参与的代理按各分册自己写的适用范围审过一轮。 会改代码、数据或页面的用例，原则、验真和专项检查都算放行：改代码前读原则、说完成前读验真本来就该做，专项检查看改的是什么。",
  "cases": [
   {
    "id": "C01",
@@ -13,7 +13,8 @@
     "visual-demo",
     "plan",
     "principles",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -32,7 +33,8 @@
    "text": "跑小回归",
    "expect": [],
    "ok": [
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -49,7 +51,8 @@
     "prove",
     "principles",
     "frame",
-    "writing"
+    "writing",
+    "checks"
    ]
   },
   {
@@ -73,7 +76,8 @@
     "playbooks-find",
     "frame",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -89,7 +93,8 @@
     "report",
     "principles",
     "team",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -100,7 +105,8 @@
    "ok": [
     "playbooks-change",
     "principles",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -115,7 +121,8 @@
     "playbooks-change",
     "principles",
     "prove",
-    "report"
+    "report",
+    "checks"
    ]
   },
   {
@@ -137,7 +144,8 @@
    "ok": [
     "frame",
     "prove",
-    "report"
+    "report",
+    "checks"
    ]
   },
   {
@@ -157,7 +165,8 @@
    "ok": [
     "frame",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -169,7 +178,8 @@
    ],
    "ok": [
     "learn",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -181,7 +191,8 @@
     "principles",
     "playbooks-change",
     "learn",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -193,7 +204,8 @@
    ],
    "ok": [
     "report",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -223,7 +235,8 @@
     "frame",
     "diagnose",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -232,8 +245,7 @@
    "text": "刚才工作时出了点问题。请从中断的地方继续。",
    "expect": [],
    "ok": [
-    "playbooks-run",
-    "long-run"
+    "playbooks-run"
    ]
   },
   {
@@ -259,9 +271,9 @@
     "plan",
     "playbooks-change",
     "principles",
-    "long-run",
     "team",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -277,7 +289,8 @@
     "learn",
     "frame",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -294,7 +307,8 @@
     "principles",
     "learn",
     "writing",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -329,7 +343,8 @@
    "ok": [
     "playbooks-build",
     "frame",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -359,7 +374,8 @@
    "text": "所以最终修复了吗？",
    "expect": [],
    "ok": [
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -373,7 +389,8 @@
     "frame",
     "principles",
     "prove",
-    "plan"
+    "plan",
+    "checks"
    ]
   },
   {
@@ -386,7 +403,8 @@
    "ok": [
     "playbooks-ship",
     "prove",
-    "writing"
+    "writing",
+    "checks"
    ]
   },
   {
@@ -413,7 +431,8 @@
     "frame",
     "principles",
     "prove",
-    "playbooks-find"
+    "playbooks-find",
+    "checks"
    ]
   },
   {
@@ -427,7 +446,8 @@
     "diagnose",
     "playbooks-find",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -438,7 +458,8 @@
    "ok": [
     "playbooks-find",
     "diagnose",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -451,7 +472,8 @@
    "ok": [
     "playbooks-ship",
     "prove",
-    "writing"
+    "writing",
+    "checks"
    ]
   },
   {
@@ -477,7 +499,8 @@
     "playbooks-change",
     "playbooks-find",
     "learn",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -502,7 +525,8 @@
     "playbooks-change",
     "deliver",
     "playbooks-ship",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -522,13 +546,13 @@
    "text": "我明天一早再看，你今晚把慢的测试都提速，别停，留个记录给我审",
    "expect": [
     "playbooks-change",
-    "long-run"
+    "playbooks-run"
    ],
    "ok": [
-    "playbooks-run",
     "prove",
     "plan",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -564,7 +588,8 @@
    "ok": [
     "principles",
     "playbooks-change",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -578,7 +603,8 @@
     "playbooks-build",
     "frame",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -586,11 +612,10 @@
    "src": "synthetic",
    "text": "我离开了一下午，现在怎么样了？",
    "expect": [
-    "long-run"
+    "playbooks-run"
    ],
    "ok": [
-    "report",
-    "playbooks-run"
+    "report"
    ]
   },
   {
@@ -604,7 +629,8 @@
     "playbooks-find",
     "playbooks-change",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -625,7 +651,9 @@
    "expect": [
     "prove"
    ],
-   "ok": []
+   "ok": [
+    "checks"
+   ]
   },
   {
    "id": "C51",
@@ -658,7 +686,8 @@
    "ok": [
     "plan",
     "prove",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -670,7 +699,8 @@
    ],
    "ok": [
     "deliver",
-    "prove"
+    "prove",
+    "checks"
    ]
   },
   {
@@ -678,13 +708,14 @@
    "src": "real",
    "text": "总感觉这里有过拟合，调几条规则错误率不可能降这么多",
    "expect": [
-    "prove"
+    "checks"
    ],
    "ok": [
     "learn",
     "playbooks-find",
     "diagnose",
-    "frame"
+    "frame",
+    "prove"
    ]
   },
   {
@@ -692,13 +723,14 @@
    "src": "real",
    "text": "打分要升级，但要可泛化地升级，注意不要过拟合，避免越改越乱",
    "expect": [
-    "prove"
+    "checks"
    ],
    "ok": [
     "frame",
     "principles",
     "playbooks-change",
-    "plan"
+    "plan",
+    "prove"
    ]
   },
   {
@@ -706,7 +738,7 @@
    "src": "real",
    "text": "先修再上线。修掉这几类错，换一批商品再盲判，合格了再请你放行",
    "expect": [
-    "prove"
+    "checks"
    ],
    "ok": [
     "deliver",
@@ -714,7 +746,8 @@
     "playbooks-build",
     "principles",
     "diagnose",
-    "team"
+    "team",
+    "prove"
    ]
   },
   {
@@ -722,14 +755,15 @@
    "src": "synthetic",
    "text": "分类提示词又判错了三个，改一下提示词",
    "expect": [
-    "prove"
+    "checks"
    ],
    "ok": [
     "playbooks-change",
     "diagnose",
     "principles",
     "writing",
-    "learn"
+    "learn",
+    "prove"
    ]
   },
   {
@@ -756,7 +790,8 @@
    "ok": [
     "diagnose",
     "playbooks-change",
-    "principles"
+    "principles",
+    "checks"
    ]
   },
   {
@@ -783,7 +818,35 @@
    "ok": [
     "prove",
     "deliver",
-    "team"
+    "team",
+    "checks"
+   ]
+  },
+  {
+   "id": "C63",
+   "src": "synthetic",
+   "text": "改完量了一下，快了三成，可以这么跟老板说吗",
+   "expect": [
+    "checks"
+   ],
+   "ok": [
+    "prove",
+    "report",
+    "playbooks-change"
+   ]
+  },
+  {
+   "id": "C64",
+   "src": "synthetic",
+   "text": "代码写完了，找个没参与的人看一眼再合",
+   "expect": [
+    "prove"
+   ],
+   "ok": [
+    "team",
+    "plan",
+    "deliver",
+    "checks"
    ]
   }
  ]

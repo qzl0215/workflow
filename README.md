@@ -37,17 +37,17 @@ AI 从精简的 [技能入口](SKILL.md) 判断当前请求、按需读取参考
 开工以后的工作方式以 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的方法为准，用中文重写后分三批并入本技能，逐项去向见 [pstack 去向清单](docs/pstack-map.md)。6.10.0 是第 1 批：
 
 - 写、改或评审代码前读 24 条[原则](references/principles.md)，一两行的小修不用读。
-- [验真](references/prove.md)要求说明证明走到第几级；结论只给通过、通过附备注、不通过三种，判不了的说无法判定；写的人不验自己的改动；新检查先见过它报错；量出的数先过七问。
+- [验真](references/prove.md)要求说明证明走到第几级；结论只给通过、通过附备注、不通过三种，判不了的说无法判定；写的人不验自己的改动。[专项检查](references/checks.md)管六种情况各自的查法，比如新检查先见过它报错、量出的数先过七问。
 - 同类失误再犯时按[复盘](references/learn.md)的四级修法，先改结构和检查，最后才写规则。
 
 6.11.0 是第 2 批“按任务类型的做法与多代理协作”：
 
 - 22 套做法一套一节，按任务类型分成五份：[查清楚](references/playbooks-find.md)、[修与调](references/playbooks-change.md)、[造](references/playbooks-build.md)、[落地](references/playbooks-ship.md)、[长跑与接手](references/playbooks-run.md)。入口按任务类型指路，对不上的大活走“自己想办法”。
-- [协作](references/team.md)收子代理守则、画架构、竞技场、蜂群、拷问、不留注释；[执行](references/plan.md)按角色写模型档位，默认新开子代理；[验真](references/prove.md)加“爆炸半径”。
+- [协作](references/team.md)收子代理守则、画架构、竞技场、蜂群、拷问、不留注释；[专项检查](references/checks.md)加“爆炸半径”。派活、强度和谁来写代码以[执行](references/plan.md)为准，6.14.0 按真实会话改过。
 
 6.12.0 是第 3 批，pstack 开工以后的方法到此全部并入：
 
-- [长任务](references/long-run.md)：决策记录、开工前找回背景、给离开的人补进展。[讲解](references/explain.md)：怎么运作、为什么这样、教会他。
+- [长跑与接手](references/playbooks-run.md)也收决策记录、开工前找回背景、给离开的人补进展。[讲解](references/explain.md)：怎么运作、为什么这样、教会他。
 - [验证技能](references/verify-kit.md)：给项目造并维护功能验证和形式化验证技能。[文档写作](references/writing.md)：技术写作和去 AI 腔。[TypeScript](references/typescript.md)：16 条写法和示例。
 - [复盘](references/learn.md)加从会话里提炼教训、清理给代理看的文字、把工作习惯写成技能；[由宽到窄](references/frame.md)加复述目标、把任务做深、换成行家的词；[汇报](references/report.md)加说人话。
 
@@ -111,6 +111,16 @@ python3 scripts/install.py enable-auto-update --target "/path/to/agent/skills"
 ```
 
 已存在安装时，把 `install` 改为 `update`。安装结果是 `<skills父目录>/workflow`；目标不唯一或发现多个 workflow 时会停止，不替用户猜测。
+
+### Claude Code：固定的复核助手（可选）
+
+`templates/workflow-reviewer.md` 是一个预先配好强度的只读复核助手。链接到用户级目录后，Claude Code 派复核时能直接选它，技能更新时它也跟着更新：
+
+```bash
+mkdir -p ~/.claude/agents && ln -s ~/.claude/skills/workflow/templates/workflow-reviewer.md ~/.claude/agents/workflow-reviewer.md
+```
+
+不装也能用，复核按[执行](references/plan.md)“模型与强度”派。
 
 ## 升级到 4.x 的迁移边界
 
