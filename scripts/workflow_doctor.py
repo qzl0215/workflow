@@ -18,6 +18,7 @@ REQUIRED_REFERENCES = (
     "frame.md",
     "plan.md",
     "prove.md",
+    "checks.md",
     "principles.md",
     "team.md",
     "playbooks-find.md",
@@ -25,7 +26,6 @@ REQUIRED_REFERENCES = (
     "playbooks-build.md",
     "playbooks-ship.md",
     "playbooks-run.md",
-    "long-run.md",
     "explain.md",
     "verify-kit.md",
     "writing.md",
@@ -49,7 +49,13 @@ BUNDLED_SKILLS = {
         "references/playbook.html",
     ),
 }
-REQUIRED_TEMPLATES = ("pages.html", "explorer.html", "chart-theme.json", "chart-examples.json")
+REQUIRED_TEMPLATES = (
+    "pages.html",
+    "explorer.html",
+    "chart-theme.json",
+    "chart-examples.json",
+    "workflow-reviewer.md",
+)
 REQUIRED_RUNTIME_SCRIPTS = (
     "install.py",
     "page_check.py",

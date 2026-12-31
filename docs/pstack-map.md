@@ -9,13 +9,26 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 
 状态：`6.10.0`、`6.11.0`、`6.12.0` 已并入该版本；`不收` 后面写原因。
 
+## 6.14.0 改掉的 pstack 规则
+
+换上 Opus 5.6 后按真实会话复查，owner 于 2026-12-31 选定。依据见 CHANGELOG 6.14.0。
+
+| 原来照 pstack 的规则 | 现在 | 位置 |
+|---|---|---|
+| 按角色写模型和强度，写代码、做判断一律最高强度 | 强度按活分中、高两档，预计超过半小时的整块活可以更高；复核派固定助手，强度预先配好 | [执行](../references/plan.md)“派发与并行” |
+| 默认新开子代理 | 同一件活的后几轮续用原来那个，新的活才新开 | [执行](../references/plan.md)“派发与并行” |
+| 主会话只派发和验收，写代码派出去 | 默认主会话自己写，互不依赖的大块才派；没参与写的人来验这一条不变 | [执行](../references/plan.md)、[造](../references/playbooks-build.md)、[修与调](../references/playbooks-change.md) |
+| 功能有多种合理写法时必须开竞技场，不能跳过 | 选错了很难回头时才开 | [造](../references/playbooks-build.md)“功能”、[协作](../references/team.md)“竞技场” |
+| 自动驾驶两套、长任务记录三节、评审模式和验证技能示例各自全译 | 合并、压措辞、示例留骨架，主要规则经逐条核对补回 | [落地](../references/playbooks-ship.md)、[长跑与接手](../references/playbooks-run.md)、[验证技能](../references/verify-kit.md) |
+| 把做法的步骤、并发检查点抄进任务清单 | 照步骤做，跳过哪步说明原因；任务清单只列用户关心的几步 | 入口“按任务类型的做法”、五份分册开头 |
+
 ## 第 1 批（6.10.0）改掉的现有规则
 
 | 原规则 | 现在 | 位置 |
 |---|---|---|
 | 代码节奏：每片先写一条失败测试 | 便宜才先写；每片停在查得了的状态 | [执行](../references/plan.md)“派发与并行” |
 | 执行者说完成，主会话自己跑一遍 | 另加：写的人不验自己的改动 | [验真](../references/prove.md)“谁来验” |
-| 无 | 检查要先见过它报错 | [验真](../references/prove.md)“检查要先见过它报错” |
+| 无 | 检查要先见过它报错 | [专项检查](../references/checks.md)“检查要先见过它报错” |
 | 诊断：同类问题只列出，不顺手改 | 范围内的一并修，范围外的列出 | [诊断](../references/diagnose.md)“4 止血和修源头” |
 | 同一问题再次出现：修自动检查 | 四级修法，停在管得住的最高一级 | [复盘](../references/learn.md)“同一问题再次出现” |
 
@@ -30,11 +43,11 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | Principles 索引 | [原则](../references/principles.md) | 6.10.0 |
 | Autonomy：可回退的直接做，不可逆的先停 | 入口“授权底线”不变；只吸收“授权内不停、跑一下能定的不问” | 6.10.0 |
 | Autonomy：可以说不，给真实判断 | 入口“主动纠偏” | 6.11.0 |
-| Subagents：按角色定模型档位、默认新开子代理、自己对子代理的活负责 | [执行](../references/plan.md)“派发与并行”，写成相对档位，不写死型号 | 6.11.0 |
+| Subagents：按角色定模型档位、默认新开子代理、自己对子代理的活负责 | [执行](../references/plan.md)“派发与并行”，写成相对档位，不写死型号；6.14.0 改过，见本文开头 | 6.11.0 |
 | Writing the reply：短句、先说对用户变了什么、每个说法带证据或标签 | 证据标签在[验真](../references/prove.md)“证明走到第几级”；句子写法在[文档写作](../references/writing.md) | 6.10.0 / 6.12.0 |
 | Playbooks 索引 | 入口“按任务类型的做法” | 6.11.0 |
 | `worker.md` 子代理守则 | [协作](../references/team.md)“子代理守则”逐条收；验收标准和拦截门槛也在[验真](../references/prove.md)“谁来验” | 6.11.0 |
-| `references/bugbot-triage.md` 评审机器人意见的分拣 | [落地](../references/playbooks-ship.md)“评审意见分拣”，11 种模式逐条收 | 6.11.0 |
+| `references/bugbot-triage.md` 评审机器人意见的分拣 | [落地](../references/playbooks-ship.md)“评审意见分拣”，10 种模式逐条收 | 6.11.0 |
 | `scripts/`（watch-pr、worktree-audit、bootstrap） | — | 不收：GitHub 和 Cursor 专属脚本，方法随对应做法收 |
 
 ## 24 条原则（全部 6.10.0，位置都在[原则](../references/principles.md)）
@@ -87,10 +100,10 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | Babysit | 看护：[落地](../references/playbooks-ship.md)“看护” | 6.11.0 |
 | Shipping | 落地：[落地](../references/playbooks-ship.md)“落地” | 6.11.0 |
 | Autonomous run | 自主运行：[长跑与接手](../references/playbooks-run.md)“自主运行” | 6.11.0 |
-| Autopilot-full | 全程自动驾驶：[落地](../references/playbooks-ship.md)“全程自动驾驶” | 6.11.0；合并与否按 workflow 授权底线 |
-| Autopilot-stack | 自动驾驶到待合并：[落地](../references/playbooks-ship.md)“自动驾驶到待合并” | 6.11.0 |
-| Session pickup | 会话接手：[长跑与接手](../references/playbooks-run.md)“会话接手” | 6.11.0 |
-| Pause safely | 安全暂停：[长跑与接手](../references/playbooks-run.md)“安全暂停” | 6.11.0 |
+| Autopilot-full | 全程自动驾驶：[落地](../references/playbooks-ship.md)“自动驾驶” | 6.11.0；合并与否按 workflow 授权底线 |
+| Autopilot-stack | 自动驾驶到待合并：[落地](../references/playbooks-ship.md)“自动驾驶”末段 | 6.11.0 |
+| Session pickup | 会话接手：[长跑与接手](../references/playbooks-run.md)“接手某一个旧会话” | 6.11.0 |
+| Pause safely | 安全暂停：[长跑与接手](../references/playbooks-run.md)“暂停” | 6.11.0 |
 | Multi-phase plan | 多阶段计划：[长跑与接手](../references/playbooks-run.md)“多阶段计划” | 6.11.0 |
 | Worktree cleanup | 清理工作树：[长跑与接手](../references/playbooks-run.md)“清理工作树” | 6.11.0；`worktree-audit.sh` 不带，清点方法逐条收 |
 | Opening a PR | 开合并请求：[落地](../references/playbooks-ship.md)“开合并请求” | 6.11.0 |
@@ -99,8 +112,8 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 
 | pstack 技能 | 讲什么 | 去向 | 状态 |
 |---|---|---|---|
-| benchmark-checklist | 量出的数先过七问 | [验真](../references/prove.md)“量出的数” | 6.10.0 |
-| blast-radius | 改动会碰坏别处的什么 | [验真](../references/prove.md)“证明走到第几级”和“爆炸半径” | 6.10.0 / 6.11.0 |
+| benchmark-checklist | 量出的数先过七问 | [专项检查](../references/checks.md)“量出的数” | 6.10.0 |
+| blast-radius | 改动会碰坏别处的什么 | [验真](../references/prove.md)“证明走到第几级”和[专项检查](../references/checks.md)“爆炸半径” | 6.10.0 / 6.11.0 |
 | correct | 把重复犯的错做成检查 | [复盘](../references/learn.md)“同一问题再次出现” | 6.10.0 |
 | tdd | 便宜才先写失败测试 | [执行](../references/plan.md)“派发与并行” | 6.10.0 |
 | architect | 写代码前先画两种形状 | [协作](../references/team.md)“画架构” | 6.11.0 |
@@ -109,11 +122,11 @@ workflow 开工以后的工作方式以 pstack 为准。这份清单逐项记下
 | interrogate | 多个对手找错，只留跑得出来的 | [协作](../references/team.md)“拷问” | 6.11.0 |
 | no-comments | 删注释，把约束做成检查 | [协作](../references/team.md)“不留注释”；项目另有约定的从项目 | 6.11.0 |
 | figure-it-out | 没有现成做法时自己设计一套 | [长跑与接手](../references/playbooks-run.md)“自己想办法” | 6.11.0 |
-| show-me-your-work | 长任务的决策记录 | [长任务](../references/long-run.md)“决策记录”；`log.sh` 不带，清洗规则（去制表符和换行、公式字符加引号）写进正文 | 6.12.0 |
-| recall | 开工前找回最近的工作上下文 | [长任务](../references/long-run.md)“找回背景” | 6.12.0 |
-| ketchup | 把用户离开后的变化讲给他 | [长任务](../references/long-run.md)“补进展”；几个选项之间的决定按入口五格 | 6.12.0 |
+| show-me-your-work | 长任务的决策记录 | [长跑与接手](../references/playbooks-run.md)“决策记录”；`log.sh` 不带，清洗规则（去制表符和换行、公式字符加引号）写进正文 | 6.12.0 |
+| recall | 开工前找回最近的工作上下文 | [长跑与接手](../references/playbooks-run.md)“找回最近的背景” | 6.12.0 |
+| ketchup | 把用户离开后的变化讲给他 | [长跑与接手](../references/playbooks-run.md)“补进展”；几个选项之间的决定按入口五格 | 6.12.0 |
 | how / why / teach | 讲清怎么运作、为什么这样、让人真懂 | [讲解](../references/explain.md) | 6.12.0 |
-| create-verification-skill / maintain-verification-skill | 给项目生成并维护功能验证清单 | [验证技能](../references/verify-kit.md)；示例的“搜索”一份全译，“新建笔记”一份只留它独有的两条要点 | 6.12.0 |
+| create-verification-skill / maintain-verification-skill | 给项目生成并维护功能验证清单 | [验证技能](../references/verify-kit.md)；示例的“搜索”一份 6.14.0 起留骨架，“新建笔记”一份只留它独有的要点 | 6.12.0 |
 | create-formal-verification-skill / maintain-formal-verification-skill | 给项目生成并维护形式化验证 | [验证技能](../references/verify-kit.md)；`/statechart` 改成“把反例讲成步骤、通过时画状态图”，工具由宿主和项目定 | 6.12.0 |
 | technical-writing / unslop | 技术文档写法、去 AI 腔 | [文档写作](../references/writing.md)；英文专属的规则（冠词、-ing、连字符）换成中文对应的，编号保留；界面文案仍按 web-mandarin | 6.12.0 |
 | reflect | 从会话里提炼长期教训 | [复盘](../references/learn.md)“存什么”和“从会话里提炼教训”；“改插件缓存前先复制”改成“改源码仓库，不改安装副本” | 6.10.0 / 6.12.0 |
